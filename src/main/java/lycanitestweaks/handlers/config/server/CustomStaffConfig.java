@@ -108,12 +108,6 @@ public class CustomStaffConfig {
     @Config.RequiresMcRestart
     public boolean vanillaLootSpecialBossDrops = true;
 
-    @Config.Comment({
-            "Cooldown applied to the entire inventory after using Boss Drop Weapon right mouse ability."
-    })
-    @Config.Name("Register Special Boss Drops - Usage Inventory Cooldown")
-    public int bossDropsInventoryCooldown = 100;
-
     public static final String REPLACE_SPECIAL_BOSS_DROPS = "Register Special Boss Drops - JSON Replacements";
     @Config.Comment("Load replacement creature JSON configs that directly adds the special drops.")
     @Config.Name(REPLACE_SPECIAL_BOSS_DROPS)

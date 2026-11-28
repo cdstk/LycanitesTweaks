@@ -17,8 +17,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Enchantments;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.CooldownTracker;
 import net.minecraft.util.SoundEvent;
@@ -104,13 +106,6 @@ public class ItemDevilGatlingGun extends ItemBossRangedWeapon {
         if (entityLiving instanceof EntityPlayer) {
             EntityPlayer player = (EntityPlayer)entityLiving;
             CooldownTracker cooldownTracker = player.getCooldownTracker();
-            int useTime = this.getMaxItemUseDuration(stack) - timeLeft;
-
-            int inventoryPenalty = ForgeConfigHandler.server.customStaffConfig.bossDropsInventoryCooldown;
-            if(inventoryPenalty > 0 && useTime > 20) {
-                player.inventory.mainInventory.forEach(itemStack -> cooldownTracker.setCooldown(itemStack.getItem(), inventoryPenalty));
-                player.inventory.offHandInventory.forEach(itemStack -> cooldownTracker.setCooldown(itemStack.getItem(), inventoryPenalty));
-            }
 
             cooldownTracker.setCooldown(this, 20);
         }
@@ -176,6 +171,7 @@ public class ItemDevilGatlingGun extends ItemBossRangedWeapon {
                 useTime -= useRate;
                 event.setDuration(count + useRate);
 
+                boolean firstShot = i == 0;
                 gatlingGun.fireChargeProjectile(
                         stack,
                         entityLivingBase.getEntityWorld(),
@@ -185,8 +181,24 @@ public class ItemDevilGatlingGun extends ItemBossRangedWeapon {
                         0,
                         8F,
                         5,
-                        i == 0
+                        firstShot
                 );
+                if(firstShot) {
+                    if(entityLivingBase instanceof EntityPlayer) {
+                        boolean hasInfinity = EnchantmentHelper.getEnchantmentLevel(Enchantments.INFINITY, stack) > 0;
+                        if(hasInfinity) {
+                            EntityPlayer player = (EntityPlayer) entityLivingBase;
+                            CooldownTracker cooldownTracker = player.getCooldownTracker();
+                            List<ItemStack> inventory = player.inventory.mainInventory;
+                            ItemStack penaltyStack = inventory.get(player.getRNG().nextInt(inventory.size()));
+                            if(!penaltyStack.isEmpty()
+                                    && !(penaltyStack.getItem() instanceof ItemDevilGatlingGun)
+                                    && !cooldownTracker.hasCooldown(penaltyStack.getItem())) {
+                                cooldownTracker.setCooldown(penaltyStack.getItem(), 15 * 20);
+                            }
+                        }
+                    }
+                }
             }
             else
                 break;

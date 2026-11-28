@@ -26,6 +26,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.init.Enchantments;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.StatList;
 import net.minecraft.util.CooldownTracker;
@@ -124,12 +125,7 @@ public class ItemHellfireCannon extends ItemBossRangedWeapon {
             EntityPlayer player = (EntityPlayer) entityLiving;
             CooldownTracker cooldownTracker = player.getCooldownTracker();
 
-            int inventoryPenalty = ForgeConfigHandler.server.customStaffConfig.bossDropsInventoryCooldown;
-            if(inventoryPenalty > 0) {
-                player.inventory.mainInventory.forEach(itemStack -> cooldownTracker.setCooldown(itemStack.getItem(), inventoryPenalty));
-                player.inventory.offHandInventory.forEach(itemStack -> cooldownTracker.setCooldown(itemStack.getItem(), inventoryPenalty));
-            }
-
+            // Override existing
             cooldownTracker.setCooldown(this, useRate);
         }
     }
@@ -166,10 +162,12 @@ public class ItemHellfireCannon extends ItemBossRangedWeapon {
                 if (!world.isRemote) {
                     BaseProjectileEntity projectile;
                     boolean hasInfinity = EnchantmentHelper.getEnchantmentLevel(Enchantments.INFINITY, stack) > 0;
+                    int inventoryPenalty;
 
                     if (player.isSneaking()) {
                         EntityHellfireBarrier hellfireBarrier = new EntityHellfireBarrier(world, player);
                         if(hasInfinity) hellfireBarrier.timeMax *= 5; // 10s with, 2s without
+                        inventoryPenalty = hellfireBarrier.timeMax;
 
                         hellfireBarrier.posX = player.posX;
                         hellfireBarrier.posY = player.posY - 10;
@@ -180,11 +178,22 @@ public class ItemHellfireCannon extends ItemBossRangedWeapon {
                     else {
                         EntityHellfireWave hellfireWave = new EntityHellfireWave(world, player);
                         if(!hasInfinity) hellfireWave.timeMax /= 5; // 10s with, 2s without
+                        inventoryPenalty = hellfireWave.timeMax;
 
                         hellfireWave.posY = player.posY - 10;
                         hellfireWave.rotation = player.rotationYawHead + 90F;
                         projectile = hellfireWave;
                     }
+
+                    CooldownTracker cooldownTracker = player.getCooldownTracker();
+                    player.inventory.mainInventory.forEach(itemStack -> {
+                        Item item = itemStack.getItem();
+                        if(!cooldownTracker.hasCooldown(item)) cooldownTracker.setCooldown(item, inventoryPenalty);
+                    });
+                    player.inventory.offHandInventory.forEach(itemStack -> {
+                        Item item = itemStack.getItem();
+                        if(!cooldownTracker.hasCooldown(item)) cooldownTracker.setCooldown(item, inventoryPenalty);
+                    });
 
                     projectile.setDamage(ForgeConfigHandler.majorFeaturesConfig.rahovartConfig.hellfireAttacksBaseDamage);
                     float onSpawnVelocity = launchVelocity * this.getFireVelocityModifier();
