@@ -80,7 +80,6 @@ public abstract class SMEHandler {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onChargeHitHurt(LivingHurtEvent event) {
         if(!(event.getSource().getImmediateSource() instanceof BaseProjectileEntity)) return;
-        if(!"thrown".equals(event.getSource().damageType)) return;
 
         BaseProjectileEntity baseProjectileEntity = (BaseProjectileEntity)event.getSource().getImmediateSource();
         EntityLivingBase victim = event.getEntityLiving();
@@ -103,7 +102,6 @@ public abstract class SMEHandler {
     @SubscribeEvent
     public static void onChargeHitDamage(LivingDamageEvent event) {
         if(!(event.getSource().getImmediateSource() instanceof BaseProjectileEntity)) return;
-        if(!"thrown".equals(event.getSource().damageType)) return;
 
         BaseProjectileEntity baseProjectileEntity = (BaseProjectileEntity)event.getSource().getImmediateSource();
         EntityLivingBase victim = event.getEntityLiving();

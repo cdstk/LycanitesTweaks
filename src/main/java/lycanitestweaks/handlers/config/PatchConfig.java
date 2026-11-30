@@ -52,7 +52,6 @@ public class PatchConfig {
             "Fixes Lycanites Fluid Blocks using older Fluid handling instead of 1.12's Water and Lava Liquid handling.",
             "    Will respond instantly to changes",
             "    Hardness will be set to 100",
-            "    Moglava will random tick and set burnables on fire",
             "    Clientside particles offset correctly",
             "    Registers Ambient sound effects",
             "Additional Changes:",
@@ -80,6 +79,10 @@ public class PatchConfig {
     })
     @Config.Name("Fix Lycanites Fluid Blocks Behavior - Reduce Moglava Light Updates")
     public boolean fixFluidsReduceLightUpdates = true;
+
+    @Config.Comment({"Moglava will random tick and set burnables on fire like Vanilla Lava"})
+    @Config.Name("Fix Lycanites Fluid Blocks Behavior - Moglava Fire Tick")
+    public boolean fixFluidsMoglavaFireTick = false;
 
     @Config.Comment({
             "Enable mixture results for when another Liquid makes contact with a Lycanites Fluid",
@@ -368,7 +371,11 @@ public class PatchConfig {
     @MixinConfig.MixinToggle(defaultValue = true, lateMixin = "mixins.lycanitestweaks.patches.tamedcanattack.json")
     public boolean fixTamedCanAttack = true;
 
-    @Config.Comment("Fix Amalgalich and Archvile overhead projectiles being offset from the center of their target and missing.")
+    @Config.Comment({
+            "Fix Amalgalich and Archvile overhead projectiles being offset from the center of their target and missing",
+            "Offset above head instead of always 2 blocks from feet.",
+            "Additionally enables the sfx"
+    })
     @Config.Name("Fix Overhead Projectile Offset")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(defaultValue = true, lateMixin = "mixins.lycanitestweaks.patches.overheadprojectile.json")

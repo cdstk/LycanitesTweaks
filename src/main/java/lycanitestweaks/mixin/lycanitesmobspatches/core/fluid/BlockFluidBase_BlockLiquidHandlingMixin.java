@@ -285,7 +285,7 @@ public abstract class BlockFluidBase_BlockLiquidHandlingMixin extends BlockFluid
     // BlockStaticLiquid.updateTick
     @Unique
     public void lycanitesTweaks$updateTickStaticLiquid(World worldIn, BlockPos pos, IBlockState state, Random rand) {
-        if (this.material == Material.LAVA) {
+        if (this.material == Material.LAVA && ForgeConfigHandler.mixinPatchesConfig.fixFluidsMoglavaFireTick) {
             if (worldIn.getGameRules().getBoolean("doFireTick")) {
                 int burnAttempts = rand.nextInt(3);
 

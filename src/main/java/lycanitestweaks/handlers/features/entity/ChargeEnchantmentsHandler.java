@@ -44,7 +44,6 @@ public class ChargeEnchantmentsHandler {
     @SubscribeEvent
     public static void onChargeHitDamage(LivingDamageEvent event) {
         if(!(event.getSource().getImmediateSource() instanceof BaseProjectileEntity)) return;
-        if(!"thrown".equals(event.getSource().damageType)) return;
 
         BaseProjectileEntity baseProjectileEntity = (BaseProjectileEntity)event.getSource().getImmediateSource();
         if(baseProjectileEntity.getThrower() == null) return;
