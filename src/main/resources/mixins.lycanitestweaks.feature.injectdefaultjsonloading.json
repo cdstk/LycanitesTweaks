@@ -6,6 +6,7 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
+    "assetload.CustomProjectileEntity_InstanceBonusMixin",
     "assetload.DungeonTheme_AdditionalMixin",
     "assetload.JSONDungeons_LycanitesTweaksMixin",
     "assetload.JSONLoader_LycanitesTweaksMixin",
