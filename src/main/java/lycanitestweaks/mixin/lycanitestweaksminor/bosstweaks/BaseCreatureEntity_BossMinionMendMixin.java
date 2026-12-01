@@ -26,6 +26,9 @@ public abstract class BaseCreatureEntity_BossMinionMendMixin extends EntityLivin
     @Shadow(remap = false) public abstract boolean isBoss();
     @Shadow(remap = false) public abstract boolean isRareVariant();
 
+    @Unique
+    private boolean lycanitesTweaks$concurrentGuard;
+
     public BaseCreatureEntity_BossMinionMendMixin(World world) {
         super(world);
     }
@@ -41,62 +44,69 @@ public abstract class BaseCreatureEntity_BossMinionMendMixin extends EntityLivin
 
         if(this.isBoss() || this.isRareVariant()) {
             if(damageSource.getTrueSource() instanceof EntityPlayer) {
-                final EntityPlayer tameOwner = (EntityPlayer) damageSource.getTrueSource();
-                final BaseCreatureEntity tame = lycanitesTweaks$getMinion(damageSource);
+                if(this.lycanitesTweaks$concurrentGuard) return;
+                this.lycanitesTweaks$concurrentGuard = true;
+                try {
+                    final EntityPlayer tameOwner = (EntityPlayer) damageSource.getTrueSource();
+                    final BaseCreatureEntity tame = lycanitesTweaks$getMinion(damageSource);
 
-                // If 1 player kills -> mend all players
-                this.playerTargets.forEach(player -> {
-                    int xpDrop = 0;
-                    if(minion instanceof BaseCreatureEntity && minion instanceof EntityLivingBase_InvokerMixin) {
-                        BaseCreatureEntity creature = (BaseCreatureEntity) minion;
-                        creature.setMinion(false);
-                        xpDrop = ((EntityLivingBase_InvokerMixin) minion).lycanitesTweaks$invokeGetExperiencePoints(player);
-                        creature.setMinion(true);
-                    }
-                    if(xpDrop == 0) return;
+                    // If 1 player kills -> mend all players
+                    for(EntityPlayer player : new ArrayList<>(this.playerTargets)) {
+                        int xpDrop = 0;
+                        if(minion instanceof BaseCreatureEntity && minion instanceof EntityLivingBase_InvokerMixin) {
+                            BaseCreatureEntity creature = (BaseCreatureEntity) minion;
+                            creature.setMinion(false);
+                            xpDrop = ((EntityLivingBase_InvokerMixin) minion).lycanitesTweaks$invokeGetExperiencePoints(player);
+                            creature.setMinion(true);
+                        }
+                        if(xpDrop == 0) continue;
 
-                    List<ItemStack> itemList = new ArrayList<>();
-                    int xpValue = net.minecraftforge.event.ForgeEventFactory.getExperienceDrop(
-                            this,
-                            player,
-                            xpDrop
-                    );
-                    // Add Pet Equipment if owner
-                    if(player == tameOwner && tame != null) {
-                        tame.getEquipmentAndArmor().forEach(itemStack -> {
-                            if (!itemStack.isEmpty() && itemStack.isItemDamaged()) {
-                                itemList.add(itemStack);
-                            }
-                        });
-                    }
+                        List<ItemStack> itemList = new ArrayList<>();
+                        int xpValue = net.minecraftforge.event.ForgeEventFactory.getExperienceDrop(
+                                this,
+                                player,
+                                xpDrop
+                        );
+                        // Add Pet Equipment if owner
+                        if(player == tameOwner && tame != null) {
+                            tame.getEquipmentAndArmor().forEach(itemStack -> {
+                                if (!itemStack.isEmpty() && itemStack.isItemDamaged()) {
+                                    itemList.add(itemStack);
+                                }
+                            });
+                        }
 
-                    // Add Player Armor
-                    if(itemList.isEmpty()) {
-                        player.getArmorInventoryList().forEach(itemStack -> {
-                            if (!itemStack.isEmpty() && itemStack.isItemDamaged()) {
-                                itemList.add(itemStack);
-                            }
-                        });
-                    }
-                    // Add Player Weapon/Shield
-                    if(itemList.isEmpty()) {
-                        player.getHeldEquipment().forEach(itemStack -> {
-                            if (!itemStack.isEmpty() && itemStack.isItemDamaged()) {
-                                itemList.add(itemStack);
-                            }
-                        });
-                    }
-                    if(itemList.isEmpty()) return;
+                        // Add Player Armor
+                        if(itemList.isEmpty()) {
+                            player.getArmorInventoryList().forEach(itemStack -> {
+                                if (!itemStack.isEmpty() && itemStack.isItemDamaged()) {
+                                    itemList.add(itemStack);
+                                }
+                            });
+                        }
+                        // Add Player Weapon/Shield
+                        if(itemList.isEmpty()) {
+                            player.getHeldEquipment().forEach(itemStack -> {
+                                if (!itemStack.isEmpty() && itemStack.isItemDamaged()) {
+                                    itemList.add(itemStack);
+                                }
+                            });
+                        }
+                        if(itemList.isEmpty()) continue;
 
-                    xpValue /= itemList.size();
-                    if(xpValue <= 0) xpValue = 1;
+                        xpValue /= itemList.size();
+                        if(xpValue <= 0) xpValue = 1;
 
-                    for(ItemStack itemStack : itemList) {
-                        float ratio = itemStack.getItem().getXpRepairRatio(itemStack);
-                        int repairAmount = Math.min(lycanitesTweaks$roundAverage(xpValue * ratio), itemStack.getItemDamage());
-                        itemStack.setItemDamage(itemStack.getItemDamage() - repairAmount);
+                        for(ItemStack itemStack : itemList) {
+                            float ratio = itemStack.getItem().getXpRepairRatio(itemStack);
+                            int repairAmount = Math.min(lycanitesTweaks$roundAverage(xpValue * ratio), itemStack.getItemDamage());
+                            itemStack.setItemDamage(itemStack.getItemDamage() - repairAmount);
+                        }
                     }
-                });
+                }
+                finally {
+                    this.lycanitesTweaks$concurrentGuard = false;
+                }
             }
         }
     }

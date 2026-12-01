@@ -231,6 +231,14 @@ public class CreatureStatsConfig {
             "EffectAuraGoal, 15, true"
     };
 
+    @Config.Comment({
+            "Simple conversion of each point of an Attribute beyond it's maximum into one point of Absorption.",
+            "Temporary solution for wanting some benefit from stats beyond Vanilla/default limits, such as Armor's max of 30 points.",
+            "Mobs with additional Absorption will be called \"AMPLIFIED\"."
+    })
+    @Config.Name("0.c Over Max Stats Absorption")
+    public boolean overMaxStatAbsorption = true;
+
     @Config.Comment("Dependency for toggles. Only affects per level bonus, does not modify variant or nbt bonuses.")
     @Config.Name("1. Swap Health & Damage Per Level Bonus")
     @Config.RequiresMcRestart
