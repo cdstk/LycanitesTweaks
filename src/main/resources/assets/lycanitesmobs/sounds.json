@@ -161,12 +161,12 @@
   },
   "projectile.lichshadowfire": {
     "category": "ambient",
-    "sounds": [{"name": "lycanitesmobs:entity/amalgalich/death", "volume": 0.75, "stream": false}],
+    "sounds": [{"name": "lycanitesmobs:entity/amalgalich/death", "volume": 0.75, "pitch": 0.5, "stream": false}],
     "subtitle": "entity.lichshadowfire.name"
   },
   "projectile.lichshadowfire.impact": {
     "category": "ambient",
-    "sounds": [{"name": "lycanitesmobs:entity/amalgalich/death", "volume": 0.75, "stream": false}],
+    "sounds": [{"name": "lycanitesmobs:entity/amalgalich/death", "volume": 0.75, "pitch": 0.5, "stream": false}],
     "subtitle": "entity.lichshadowfire.impact"
   },
   "projectile.lichspectralbolt": {
@@ -181,12 +181,12 @@
   },
   "projectile.sigilwraithskull": {
     "category": "ambient",
-    "sounds": [{"name": "lycanitesmobs:entity/wraith/attack", "stream": false}],
+    "sounds": [{"name": "lycanitesmobs:entity/wraith/attack", "pitch": 0.75, "stream": false}],
     "subtitle": "entity.sigilwraithskull.name"
   },
   "projectile.sigilwraithskull.impact": {
     "category": "ambient",
-    "sounds": [{"name": "lycanitesmobs:entity/wraith/death", "stream": false}],
+    "sounds": [{"name": "lycanitesmobs:entity/wraith/death", "pitch": 0.75, "stream": false}],
     "subtitle": "entity.sigilwraithskull.impact"
   },
   "entity.darkling.assimilated.say": {

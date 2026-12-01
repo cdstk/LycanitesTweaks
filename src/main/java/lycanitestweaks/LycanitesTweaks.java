@@ -26,6 +26,7 @@ import lycanitestweaks.handlers.features.entity.AttributesHandler;
 import lycanitestweaks.handlers.features.entity.ChargeEnchantmentsHandler;
 import lycanitestweaks.handlers.features.entity.EntityLivingHandler;
 import lycanitestweaks.handlers.features.entity.EntityLootHandler;
+import lycanitestweaks.handlers.features.entity.ExtraBossMechanicHandler;
 import lycanitestweaks.handlers.features.entity.GenericBestiaryHandler;
 import lycanitestweaks.handlers.features.entity.LargeEntitySearchOverride;
 import lycanitestweaks.handlers.features.entity.SpawnerPlayerLeakHandler;
@@ -115,6 +116,8 @@ public class LycanitesTweaks {
             MinecraftForge.EVENT_BUS.register(SpawnerPlayerLeakHandler.class);
         if(ForgeConfigHandler.minorFeaturesConfig.improveLargeHurtboxes)
             MinecraftForge.EVENT_BUS.register(LargeEntitySearchOverride.class);
+        if(ForgeConfigHandler.majorFeaturesConfig.bossConfig.bossAdditionalBehaviors)
+            MinecraftForge.EVENT_BUS.register(ExtraBossMechanicHandler.class);
 
         if(ForgeConfigHandler.server.effectsConfig.registerConsumed || ForgeConfigHandler.server.effectsConfig.registerVoided)
             MinecraftForge.EVENT_BUS.register(CripplingEffectsHandler.class);
