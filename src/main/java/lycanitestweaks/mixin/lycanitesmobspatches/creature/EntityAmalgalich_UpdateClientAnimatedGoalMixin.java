@@ -71,16 +71,7 @@ public abstract class EntityAmalgalich_UpdateClientAnimatedGoalMixin extends Bas
     )
     private void lycanitesTweaks_lycanitesMobsEntityAmalgalich_readFromNBTConsumeCooldown(NBTTagCompound nbtTagCompound, CallbackInfo ci){
         if (nbtTagCompound.hasKey(COOLDOWN_TIME_NBT)) {
-            int cooldown = nbtTagCompound.getInteger(COOLDOWN_TIME_NBT);
-            ForceGoal consumption = null;
-            EffectAuraGoal aura = null;
-            if(this.consumptionGoalP0 != null && this.consumptionGoalP0.shouldExecute()) consumption = this.consumptionGoalP0;
-            else if(this.consumptionGoalP2 != null && this.consumptionGoalP2.shouldExecute()) consumption = this.consumptionGoalP2;
-            if(this.lycanitesTweaks$consumptionAuraP0 != null && this.lycanitesTweaks$consumptionAuraP0.shouldExecute()) aura = this.lycanitesTweaks$consumptionAuraP0;
-            else if(this.lycanitesTweaks$consumptionAuraP2 != null && this.lycanitesTweaks$consumptionAuraP2.shouldExecute()) aura = this.lycanitesTweaks$consumptionAuraP2;
-
-            if(consumption instanceof IAIGoal_AnimatedMixin) ((IAIGoal_AnimatedMixin) consumption).lycanitesTweaks$setCooldownFromNBT(cooldown);
-            if(aura instanceof IAIGoal_AnimatedMixin) ((IAIGoal_AnimatedMixin) aura).lycanitesTweaks$setCooldownFromNBT(cooldown + this.consumptionWindUp);
+            this.lycanitesTweaks$setForceGoalCooldown(nbtTagCompound.getInteger(COOLDOWN_TIME_NBT));
         }
     }
 
@@ -124,5 +115,31 @@ public abstract class EntityAmalgalich_UpdateClientAnimatedGoalMixin extends Bas
     public void lycanitesTweaks$updateClientForceGoalTime(int abilityTime){
         this.extraAnimation01 = abilityTime != 0;
         this.consumptionAnimationTime = this.consumptionDuration - abilityTime;
+    }
+
+    @Unique
+    @Override
+    public void lycanitesTweaks$setForceGoalCooldown(int cooldown) {
+        this.lycanitesTweaks$setForceGoalCooldown(this.consumptionGoalP0, cooldown);
+        this.lycanitesTweaks$setForceGoalCooldown(this.consumptionGoalP2, cooldown);
+
+        this.lycanitesTweaks$setEffectAuraCooldown(this.lycanitesTweaks$consumptionAuraP0, cooldown + this.consumptionWindUp);
+        this.lycanitesTweaks$setEffectAuraCooldown(this.lycanitesTweaks$consumptionAuraP2, cooldown + this.consumptionWindUp);
+    }
+
+    @Unique
+    private void lycanitesTweaks$setForceGoalCooldown(ForceGoal consumption, int cooldown) {
+        if(consumption instanceof IAIGoal_AnimatedMixin) {
+            ((IAIGoal_AnimatedMixin) consumption).lycanitesTweaks$setCooldownFromNBT(cooldown);
+            consumption.startExecuting();
+        }
+    }
+
+    @Unique
+    private void lycanitesTweaks$setEffectAuraCooldown(EffectAuraGoal aura, int cooldown) {
+        if(aura instanceof IAIGoal_AnimatedMixin) {
+            ((IAIGoal_AnimatedMixin) aura).lycanitesTweaks$setCooldownFromNBT(cooldown);
+            aura.startExecuting();
+        }
     }
 }

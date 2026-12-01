@@ -3,6 +3,7 @@ package lycanitestweaks.mixin.lycanitestweaksminor.bosstweaks;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.lycanitesmobs.core.entity.BaseCreatureEntity;
 import com.lycanitesmobs.core.entity.CreatureStats;
+import lycanitestweaks.handlers.ForgeConfigHandler;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
@@ -13,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(BaseCreatureEntity.class)
+// In case config enabled other modifiers, chain Default -> separate -> attr mod only -> level mod scaled
+@Mixin(value = BaseCreatureEntity.class, priority = 1003)
 public abstract class BaseCreatureEntity_DPSLimitMaxHPMixin extends EntityLiving {
 
     // "Boss DPS Limit Scale With Max HP" in Minor Features Config
@@ -46,16 +48,19 @@ public abstract class BaseCreatureEntity_DPSLimitMaxHPMixin extends EntityLiving
             at = @At("HEAD")
     )
     private void lycanitesTweaks_lycanitesMobsBaseCreatureEntity_isEntityInvulnerableDPSLimitScaled(DamageSource source, CallbackInfoReturnable<Boolean> cir){
-        if(this.damageLimit != 0F) {
+        if(this.damageLimit != 0F || this.damageMax != 0) {
             this.lycanitesTweaks$testingStartingLevel = true;
             double currentMax = this.getMaxHealth();
             double startingMax = this.creatureStats.getHealth();
             this.lycanitesTweaks$testingStartingLevel = false;
 
-            double dpsLimit = BaseCreatureEntity.BOSS_DAMAGE_LIMIT * currentMax / startingMax;
-            if (dpsLimit > BaseCreatureEntity.BOSS_DAMAGE_LIMIT) {
-                this.damageMax = (int) dpsLimit;
-                this.damageLimit = (float) dpsLimit;
+            double healthRatio = currentMax / startingMax;
+            if (healthRatio > 1.0D) {
+                if(this.damageMax != 0) this.damageMax = (int) (healthRatio * BaseCreatureEntity.BOSS_DAMAGE_LIMIT);
+                if(this.damageLimit != 0F) {
+                    if(ForgeConfigHandler.majorFeaturesConfig.bossConfig.bossDamageCapSplit) this.damageLimit = (float) (healthRatio * ForgeConfigHandler.majorFeaturesConfig.bossConfig.bossDamageDPSCap);
+                    else this.damageLimit = (float) (healthRatio * BaseCreatureEntity.BOSS_DAMAGE_LIMIT);
+                }
             }
         }
     }

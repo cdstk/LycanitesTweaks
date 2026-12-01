@@ -4,6 +4,7 @@ import fermiumbooter.annotations.MixinConfig;
 import lycanitestweaks.LycanitesTweaks;
 import lycanitestweaks.handlers.config.major.BossAmalgalichConfig;
 import lycanitestweaks.handlers.config.major.BossAsmodeusConfig;
+import lycanitestweaks.handlers.config.major.BossGeneralConfig;
 import lycanitestweaks.handlers.config.major.BossRahovartConfig;
 import lycanitestweaks.handlers.config.major.CreatureInteractConfig;
 import lycanitestweaks.handlers.config.major.CreatureStatsConfig;
@@ -36,6 +37,9 @@ public class MajorFeaturesConfig {
             "Overall intended to provide passive progression with a few opt-in challenges without overwhelming a player with tough mobs.")
     @Config.Name("Player Mob Levels Bonus")
     public final PlayerMobLevelsConfig pmlConfig = new PlayerMobLevelsConfig();
+
+    @Config.Name("Boss Mechanics")
+    public final BossGeneralConfig bossConfig = new BossGeneralConfig();
 
     @Config.Comment("A generally tougher but very configurable Amalgalich")
     @Config.Name("Enhanced Amalgalich")
