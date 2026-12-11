@@ -27,6 +27,7 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.EnumDifficulty;
@@ -312,6 +313,24 @@ public abstract class LycanitesEntityUtil {
     // mfw Lycanites config for no flying mount doesn't catch mobs whose flight check considers landed state
     public static boolean isPracticallyFlying(BaseCreatureEntity entity){
         return (entity.isFlying() || entity.flySoundSpeed > 0);
+    }
+
+    public static void performElementalPotionCleanse(List<ElementInfo> elementInfos, EntityLivingBase target) {
+        List<PotionEffect> removeEffects = new ArrayList<>();
+        for(PotionEffect potionEffect : target.getActivePotionEffects()) {
+            if(!LycanitesEntityUtil.isEffectApplicableToElements(elementInfos, potionEffect))
+                removeEffects.add(potionEffect);
+        }
+        removeEffects.forEach(potionEffect -> target.removePotionEffect(potionEffect.getPotion()));
+    }
+
+    public static boolean isEffectApplicableToElements(List<ElementInfo> elementInfos, PotionEffect potionEffect) {
+        for(ElementInfo element : elementInfos) {
+            if(!element.isEffectApplicable(potionEffect)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static boolean canElectrocute(EntityLivingBase entityLivingBase) {

@@ -18,7 +18,6 @@ public class CuringEffectsHandler {
 
     @SubscribeEvent
     public static void curingEffectApplicable(PotionEvent.PotionApplicableEvent event){
-        if(event.isCanceled()) return;
         EntityLivingBase entity = event.getEntityLiving();
         if(entity == null) return;
         if(entity.getEntityWorld().isRemote) return;
@@ -63,7 +62,6 @@ public class CuringEffectsHandler {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void creatureEffectBlacklist(PotionEvent.PotionApplicableEvent event) {
-        if (event.isCanceled()) return;
         if(!(event.getEntityLiving() instanceof BaseCreatureEntity)) return;
         BaseCreatureEntity creature = (BaseCreatureEntity) event.getEntityLiving();
         if (creature.getEntityWorld().isRemote) return;

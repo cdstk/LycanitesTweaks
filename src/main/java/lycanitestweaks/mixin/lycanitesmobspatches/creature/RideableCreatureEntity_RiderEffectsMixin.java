@@ -8,6 +8,7 @@ import com.lycanitesmobs.core.entity.RideableCreatureEntity;
 import com.lycanitesmobs.core.entity.TameableCreatureEntity;
 import lycanitestweaks.handlers.ForgeConfigHandler;
 import lycanitestweaks.util.IPotionEffect_ExtraPropertiesMixin;
+import lycanitestweaks.util.LycanitesEntityUtil;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
@@ -17,10 +18,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.List;
 
 @Mixin(RideableCreatureEntity.class)
 public abstract class RideableCreatureEntity_RiderEffectsMixin extends TameableCreatureEntity {
@@ -60,11 +59,6 @@ public abstract class RideableCreatureEntity_RiderEffectsMixin extends TameableC
             rider.addPotionEffect(potionEffect);
         }
 
-        List<PotionEffect> removeEffects = new ArrayList<>();
-        rider.getActivePotionEffects().forEach(potionEffect -> {
-            if(!this.isPotionApplicable(potionEffect))
-                removeEffects.add(potionEffect);
-        });
-        removeEffects.forEach(potionEffect -> rider.removePotionEffect(potionEffect.getPotion()));
+        LycanitesEntityUtil.performElementalPotionCleanse(this.getElements(), rider);
     }
 }

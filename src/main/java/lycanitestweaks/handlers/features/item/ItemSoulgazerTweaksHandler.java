@@ -4,7 +4,6 @@ import com.lycanitesmobs.core.entity.BaseCreatureEntity;
 import com.lycanitesmobs.core.entity.ExtendedPlayer;
 import com.lycanitesmobs.core.entity.TameableCreatureEntity;
 import com.lycanitesmobs.core.info.CreatureManager;
-import com.lycanitesmobs.core.info.ElementInfo;
 import com.lycanitesmobs.core.item.special.ItemSoulgazer;
 import com.lycanitesmobs.core.pets.PetEntry;
 import lycanitestweaks.capability.entitystorecreature.EntityStoreCreatureCapabilityHandler;
@@ -19,6 +18,7 @@ import lycanitestweaks.handlers.LycanitesTweaksRegistry;
 import lycanitestweaks.handlers.config.major.PlayerMobLevelsConfig;
 import lycanitestweaks.handlers.features.entity.GenericBestiaryHandler;
 import lycanitestweaks.util.Helpers;
+import lycanitestweaks.util.LycanitesEntityUtil;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -190,7 +190,7 @@ public class ItemSoulgazerTweaksHandler {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void soulgazePassivePetImmunities(PotionEvent.PotionApplicableEvent event) {
         if(!ForgeConfigHandler.majorFeaturesConfig.itemTweaksConfig.soulgazerDebuffImmunity) return;
-        if (event.isCanceled() || !(event.getEntityLiving() instanceof EntityPlayer)) return;
+        if (!(event.getEntityLiving() instanceof EntityPlayer)) return;
 
         EntityPlayer player = (EntityPlayer) event.getEntityLiving();
         if (player.getEntityWorld().isRemote || !Helpers.hasSoulgazerEquiped(player)) return;
@@ -240,16 +240,8 @@ public class ItemSoulgazerTweaksHandler {
 
     public static boolean doesPetHaveImmunity(PetEntry petEntry, PotionEffect effect){
         if(petEntry != null && petEntry.spawningActive && !petEntry.isRespawning) {
-            if(petEntry.subspeciesIndex == 0) {
-                for (ElementInfo petElement : petEntry.getCreatureInfo().elements) {
-                    if (!petElement.isEffectApplicable(effect)) return true;
-                }
-            }
-            else if (petEntry.entity instanceof BaseCreatureEntity) {
-                BaseCreatureEntity creature = (BaseCreatureEntity) petEntry.entity;
-                for (ElementInfo petElement : creature.getElements()) {
-                    if (!petElement.isEffectApplicable(effect)) return true;
-                }
+            if (petEntry.entity instanceof BaseCreatureEntity) {
+                return !LycanitesEntityUtil.isEffectApplicableToElements(((BaseCreatureEntity) petEntry.entity).getElements(), effect);
             }
         }
         return false;
