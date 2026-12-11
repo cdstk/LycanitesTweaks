@@ -42,6 +42,12 @@ public class PatchConfig {
     @MixinConfig.MixinToggle(defaultValue = true, lateMixin = "mixins.lycanitestweaks.patches.assetmanagerreload.json")
     public boolean fixAssetManagerReloading = true;
 
+    @Config.Comment("Fix Concapede Segments and Krakes not interacting with clientside mods due to the line of sight check being replaced for AI targeting reasons.")
+    @Config.Name("Fix Client Entity Line Of Sight Raytrace")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(defaultValue = true, lateMixin = "mixins.lycanitestweaks.patches.client.seenbyraytrace.json")
+    public boolean fixClientSeenRayTrace = true;
+
     @Config.Comment("Fix a modded interaction exploit where pets level up with exponential efficiency when gaining bulk experience.")
     @Config.Name("Fix Pet Leveling Exploit")
     @Config.RequiresMcRestart
