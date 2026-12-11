@@ -115,7 +115,7 @@ public class ExtraBossMechanicHandler {
     private static boolean shouldPerformRetaliation(Entity boss, Entity attacker) {
         if(attacker instanceof EntityPlayer) {
             EntityPlayer player = (EntityPlayer) attacker;
-            if(!player.canEntityBeSeen(boss))
+            if(!player.canEntityBeSeen(boss) && !(boss instanceof EntityAsmodeus))
                 return ForgeConfigHandler.majorFeaturesConfig.bossConfig.bossAttackWall;
 
             if (ForgeConfigHandler.majorFeaturesConfig.bossConfig.bossAntiFlightPosY > 0
