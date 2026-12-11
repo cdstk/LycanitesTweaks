@@ -1,10 +1,13 @@
 package lycanitestweaks.util;
 
+import com.google.gson.JsonObject;
 import com.lycanitesmobs.ObjectManager;
 import com.lycanitesmobs.core.entity.ExtendedPlayer;
 import com.lycanitesmobs.core.info.CreatureInfo;
 import com.lycanitesmobs.core.info.CreatureManager;
 import com.lycanitesmobs.core.info.ElementInfo;
+import com.lycanitesmobs.core.info.projectile.ProjectileInfo;
+import com.lycanitesmobs.core.info.projectile.ProjectileManager;
 import com.lycanitesmobs.core.item.ChargeItem;
 import com.lycanitesmobs.core.item.special.ItemSoulgazer;
 import lycanitestweaks.LycanitesTweaks;
@@ -124,5 +127,75 @@ public class Helpers {
             lowerStatsChance -= extendedPlayer.getBeastiary().getCreatureKnowledge(creatureInfo.getName()).experience * ForgeConfigHandler.majorFeaturesConfig.imperfectSummoningConfig.imperfectStatsChanceModifier;
         }
         return lowerStatsChance;
+    }
+
+    /**
+     * Creates a safe to modify copy of a ProjectileInfo, optional JSON override config.
+     *
+     * @param original ProjectileInfo basis to copy from, visuals and entity id will always be copied
+     * @param config JsonObject that contains optional overrides, can load the defaults of another ProjectileInfo via "name" field
+     * @return ProjectileInfo copy, assumed to be safe to modify without affecting a shared instance from the ProjectileManager
+     */
+    public static ProjectileInfo createProjectileInfoCopy(ProjectileInfo original, JsonObject config) {
+        ProjectileInfo copy = new ProjectileInfo(original.modInfo);
+        ProjectileInfo baseInfo = config.has("name")
+                ? ProjectileManager.getInstance().getProjectile(config.get("name").getAsString())
+                : null;
+
+        // Private Access Hack
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("name", original.getName());
+        jsonObject.addProperty("chargeItemName", original.chargeItemName);
+        copy.loadFromJSON(jsonObject);
+
+        if(baseInfo != null) original = baseInfo;
+
+        // Gameplay Behaviors
+        copy.dispenserBehaviour = original.dispenserBehaviour;
+        copy.width = original.width;
+        copy.height = original.height;
+        copy.scale = original.scale;
+
+        copy.lifetime = original.lifetime;
+        copy.damage = original.damage;
+        copy.pierce = original.pierce;
+        copy.knockbackChance = original.knockbackChance;
+        copy.effectDuration = original.effectDuration;
+        copy.effectAmplifier = original.effectAmplifier;
+        copy.velocity = original.velocity;
+        copy.weight = original.weight;
+
+        copy.waterproof = original.waterproof;
+        copy.lavaproof = original.lavaproof;
+        copy.cutGrass = original.cutGrass;
+        copy.ripper = original.ripper;
+        copy.pierceBlocks = original.pierceBlocks;
+        copy.burningEffect = original.burningEffect;
+
+        copy.elements.addAll(original.elements);
+        copy.behaviours.addAll(original.behaviours);
+
+        // Visual Behaviors
+        copy.entityClass = original.entityClass;
+        copy.modelClassName = original.modelClassName;
+        copy.chargeItem = original.chargeItem;
+        copy.chargeItemName = original.chargeItemName;
+        copy.noChargeItem = original.noChargeItem;
+        copy.rollSpeed = original.rollSpeed;
+        copy.impactSound = original.impactSound;
+        copy.animationFrames = original.animationFrames;
+        copy.glow = original.glow;
+        copy.particleCount = original.particleCount;
+        copy.particleType = original.particleType;
+        copy.waterParticleType = original.waterParticleType;
+
+        // Apply optional config
+        copy.loadFromJSON(jsonObject);
+
+        // Update
+        if(!config.has("name")) config.addProperty("name", copy.getName());
+        if(!config.has("chargeItemName")) config.addProperty("chargeItemName", copy.chargeItemName);
+
+        return copy;
     }
 }

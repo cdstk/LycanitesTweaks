@@ -11,13 +11,12 @@ import com.lycanitesmobs.core.entity.creature.EntityRahovart;
 import com.lycanitesmobs.core.info.projectile.ProjectileInfo;
 import com.lycanitesmobs.core.info.projectile.ProjectileManager;
 import lycanitestweaks.handlers.ForgeConfigHandler;
-import lycanitestweaks.info.projectile.behaviours.ConditionalHomeOnEntity;
+import lycanitestweaks.info.projectile.behaviours.ProjectileBehaviourHomeOnEntity;
 import lycanitestweaks.util.IBaseCreatureEntity_AnimatedGoalMixin;
-import lycanitestweaks.util.ICustomProjectileEntity_InstanceBonusMixin;
+import lycanitestweaks.util.ICustomProjectileEntity_InstanceModificationMixin;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
@@ -244,13 +243,13 @@ public class ExtraBossMechanicHandler {
     }
 
     private static void applyHomingBehaviour(BaseProjectileEntity projectile, Entity target, float speed, int tickRate, int startupTick, int duration, double degreesPerTick, boolean stopOnContact, boolean stopOnDamage) {
-        if(target != null && projectile instanceof ICustomProjectileEntity_InstanceBonusMixin) {
-            ICustomProjectileEntity_InstanceBonusMixin bonusEffect = (ICustomProjectileEntity_InstanceBonusMixin) projectile;
+        if(target != null && projectile instanceof ICustomProjectileEntity_InstanceModificationMixin) {
+            ICustomProjectileEntity_InstanceModificationMixin bonusEffect = (ICustomProjectileEntity_InstanceModificationMixin) projectile;
             bonusEffect.lycanitesTweaks$addBehavior(
-                    new ConditionalHomeOnEntity()
+                    new ProjectileBehaviourHomeOnEntity()
                             .setTarget(target, speed == 0F ? 1F : speed)
                             .setTickRate(tickRate)
-                            .setStartupTick(startupTick)
+                            .setWindUp(startupTick)
                             .setDuration(duration)
                             .setTurnRate(degreesPerTick)
                             .setMaintainSpeed(speed != 0F)

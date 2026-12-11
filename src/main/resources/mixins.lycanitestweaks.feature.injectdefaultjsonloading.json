@@ -5,8 +5,8 @@
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
+  "mixinextras": {"minVersion": "0.5.0"},
   "mixins": [
-    "assetload.CustomProjectileEntity_InstanceBonusMixin",
     "assetload.DungeonTheme_AdditionalMixin",
     "assetload.JSONDungeons_LycanitesTweaksMixin",
     "assetload.JSONLoader_LycanitesTweaksMixin",
@@ -14,7 +14,14 @@
     "assetload.JSONSpawners_LycanitesTweaksMixin",
     "assetload.MobSpawn_AdditionalMixin",
     "assetload.ProjectileBehavior_AdditionalMixin",
-    "assetload.SpawnCondition_AdditionalMixin"
+    "assetload.SpawnCondition_AdditionalMixin",
+    "assetload.read.Subspecies_ConfigMixin",
+    "assetload.read.Variant_ConfigMixin",
+    "assetload.use.BaseCreatureEntitiesBasicRanged_ConfigMixin",
+    "assetload.use.BaseCreatureEntitiesSpecialRanged_ConfigMixin",
+    "assetload.use.BaseCreatureEntity_RangedConfigMixin",
+    "assetload.use.CustomProjectileEntity_ConfigMixin",
+    "assetload.use.ProjectileBehaviourFireProjectiles_ConfigMixin"
   ],
   "injectors": {
     "maxShiftBy": 10

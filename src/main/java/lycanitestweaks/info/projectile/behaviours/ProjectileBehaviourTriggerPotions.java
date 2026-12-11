@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class ConditionalTriggerPotions extends ProjectileBehaviour {
+public class ProjectileBehaviourTriggerPotions extends ProjectileBehaviour {
 
     private final Set<Potion> effectsList = new HashSet<>();
     private boolean effectsWhitelist = false;
@@ -28,9 +28,9 @@ public class ConditionalTriggerPotions extends ProjectileBehaviour {
     private boolean negative = true;
     private float chance = 1.0F;
 
-    public ConditionalTriggerPotions() {}
+    public ProjectileBehaviourTriggerPotions() {}
 
-    public ConditionalTriggerPotions(Collection<Potion> effectsList, boolean isWhitelist, boolean ignoreIframes, boolean positive, boolean negative, float chance) {
+    public ProjectileBehaviourTriggerPotions(Collection<Potion> effectsList, boolean isWhitelist, boolean ignoreIframes, boolean positive, boolean negative, float chance) {
         this.effectsList.addAll(effectsList);
         this.effectsWhitelist = isWhitelist;
         this.ignoreIframes = ignoreIframes;

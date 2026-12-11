@@ -13,13 +13,13 @@ import net.minecraft.world.World;
 import java.util.List;
 
 /** Homing projectile behavior that either maintains an expected speed or uses current **/
-public class ConditionalHomeOnEntity extends ProjectileBehaviour {
+public class ProjectileBehaviourHomeOnEntity extends ProjectileBehaviour {
 
     protected Entity target = null;
     protected Double maintainedSpeed = null;
 
     protected int tickRate = 1;
-    protected int startupTick = 0;
+    protected int windUp = 0;
     protected int duration = 0;
     protected double degreesPerTick = 180;
 
@@ -27,12 +27,12 @@ public class ConditionalHomeOnEntity extends ProjectileBehaviour {
     protected boolean stopAfterDamage = true; // Damage entity
     protected boolean stopAfterContact = true; // Contact with entity or block
 
-    public ConditionalHomeOnEntity setTarget(Entity target) {
+    public ProjectileBehaviourHomeOnEntity setTarget(Entity target) {
         this.target = target;
         return this;
     }
 
-    public ConditionalHomeOnEntity setTarget(Entity target, float speed) {
+    public ProjectileBehaviourHomeOnEntity setTarget(Entity target, float speed) {
         if(target != null) {
             this.setTarget(target);
             this.setMaintainedSpeed((double) speed);
@@ -40,42 +40,42 @@ public class ConditionalHomeOnEntity extends ProjectileBehaviour {
         return this;
     }
 
-    public ConditionalHomeOnEntity setMaintainedSpeed(Double speed) {
+    public ProjectileBehaviourHomeOnEntity setMaintainedSpeed(Double speed) {
         this.maintainedSpeed = speed;
         return this;
     }
 
-    public ConditionalHomeOnEntity setTickRate(int tickRate) {
+    public ProjectileBehaviourHomeOnEntity setTickRate(int tickRate) {
         this.tickRate = tickRate;
         return this;
     }
 
-    public ConditionalHomeOnEntity setStartupTick(int startupTick) {
-        this.startupTick = startupTick;
+    public ProjectileBehaviourHomeOnEntity setWindUp(int windUp) {
+        this.windUp = windUp;
         return this;
     }
 
-    public ConditionalHomeOnEntity setDuration(int duration) {
+    public ProjectileBehaviourHomeOnEntity setDuration(int duration) {
         this.duration = duration;
         return this;
     }
 
-    public ConditionalHomeOnEntity setTurnRate(double degreesPerTick) {
+    public ProjectileBehaviourHomeOnEntity setTurnRate(double degreesPerTick) {
         this.degreesPerTick = degreesPerTick;
         return this;
     }
 
-    public ConditionalHomeOnEntity setMaintainSpeed(boolean maintainSpeed) {
+    public ProjectileBehaviourHomeOnEntity setMaintainSpeed(boolean maintainSpeed) {
         this.maintainSpeed = maintainSpeed;
         return this;
     }
 
-    public ConditionalHomeOnEntity setStopAfterDamage(boolean stop) {
+    public ProjectileBehaviourHomeOnEntity setStopAfterDamage(boolean stop) {
         this.stopAfterDamage = stop;
         return this;
     }
 
-    public ConditionalHomeOnEntity setStopAfterContact(boolean stop) {
+    public ProjectileBehaviourHomeOnEntity setStopAfterContact(boolean stop) {
         this.stopAfterContact = stop;
         return this;
     }
@@ -97,7 +97,7 @@ public class ConditionalHomeOnEntity extends ProjectileBehaviour {
         }
         else {
             if(projectile.updateTick % this.tickRate != 0) return;
-            if(this.startupTick != 0 && projectile.ticksExisted < this.startupTick) return;
+            if(this.windUp != 0 && projectile.ticksExisted < this.windUp) return;
             if(this.duration != 0 && projectile.ticksExisted > this.duration) return;
             if(this.maintainedSpeed == 0.0D) return;
 

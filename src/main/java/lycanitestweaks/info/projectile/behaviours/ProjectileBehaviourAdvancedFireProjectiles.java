@@ -6,6 +6,7 @@ import com.lycanitesmobs.core.entity.CustomProjectileEntity;
 import com.lycanitesmobs.core.info.projectile.ProjectileInfo;
 import com.lycanitesmobs.core.info.projectile.ProjectileManager;
 import com.lycanitesmobs.core.info.projectile.behaviours.ProjectileBehaviourFireProjectiles;
+import lycanitestweaks.util.ICustomProjectileEntity_InstanceModificationMixin;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 
@@ -48,6 +49,7 @@ public class ProjectileBehaviourAdvancedFireProjectiles extends ProjectileBehavi
             return null;
         }
         BaseProjectileEntity childProjectile;
+        EntityLivingBase target = null;
 
         if(projectile.getThrower() != null) {
             childProjectile = projectileInfo.createProjectile(projectile.getEntityWorld(), projectile.getThrower());
@@ -93,7 +95,7 @@ public class ProjectileBehaviourAdvancedFireProjectiles extends ProjectileBehavi
         }
         else if(aimType == AimType.TARGET){
             if(projectile.getThrower() instanceof EntityLiving && ((EntityLiving)projectile.getThrower()).getAttackTarget() != null) {
-                EntityLivingBase target = ((EntityLiving)projectile.getThrower()).getAttackTarget();
+                target = ((EntityLiving)projectile.getThrower()).getAttackTarget();
                 double angle = 0;
                 double targetX = target.posX - projectile.posX;
                 double targetZ = target.posZ - projectile.posZ;
@@ -117,6 +119,12 @@ public class ProjectileBehaviourAdvancedFireProjectiles extends ProjectileBehavi
                 childMotionZ,
                 this.velocity,
                 0
+        );
+        ICustomProjectileEntity_InstanceModificationMixin.initProjectileModifications(
+                projectile,
+                projectile.getEntityWorld(),
+                target,
+                null
         );
 
         projectile.playSound(childProjectile.getLaunchSound(), 1.0F, 1.0F / (projectile.getEntityWorld().rand.nextFloat() * 0.4F + 0.8F));

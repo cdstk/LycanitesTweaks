@@ -10,6 +10,7 @@ import lycanitestweaks.info.projectile.behaviours.ProjectileBehaviourAdvancedFir
 import lycanitestweaks.info.projectile.behaviours.ProjectileBehaviourAdvancedSummon;
 import lycanitestweaks.info.projectile.behaviours.ProjectileBehaviourTargetedForce;
 import lycanitestweaks.info.projectile.behaviours.ProjectileBehaviourTryToDamageMinion;
+import lycanitestweaks.info.projectile.behaviours.base.AdditionalProjectileBehaviour;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -64,6 +65,7 @@ public abstract class ProjectileBehavior_AdditionalMixin {
             projectileBehaviour.loadFromJSON(json);
             return projectileBehaviour;
         }
-        return original;
+
+        return AdditionalProjectileBehaviour.createFromJSON(json);
     }
 }
