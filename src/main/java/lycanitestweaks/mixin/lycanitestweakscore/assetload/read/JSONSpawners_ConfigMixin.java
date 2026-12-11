@@ -1,4 +1,4 @@
-package lycanitestweaks.mixin.lycanitestweakscore.assetload;
+package lycanitestweaks.mixin.lycanitestweakscore.assetload.read;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Set;
 
 @Mixin(SpawnerManager.class)
-public abstract class JSONSpawners_LycanitesTweaksMixin extends JSONLoader {
+public abstract class JSONSpawners_ConfigMixin extends JSONLoader {
 
     @Inject(
             method = "loadAllFromJSON",

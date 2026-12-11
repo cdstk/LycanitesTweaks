@@ -1,4 +1,4 @@
-package lycanitestweaks.mixin.lycanitestweakscore.assetload;
+package lycanitestweaks.mixin.lycanitestweakscore.assetload.read;
 
 import com.google.gson.JsonObject;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(SpawnCondition.class)
-public abstract class SpawnCondition_AdditionalMixin {
+public abstract class SpawnCondition_ConfigMixin {
 
     @Unique
     private final static String EXTENDED_PLAYER_CONDITION = LycanitesTweaks.MODID + ":player";

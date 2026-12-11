@@ -1,4 +1,4 @@
-package lycanitestweaks.mixin.lycanitestweakscore.assetload;
+package lycanitestweaks.mixin.lycanitestweakscore.assetload.read;
 
 import com.google.gson.JsonObject;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ProjectileBehaviour.class)
-public abstract class ProjectileBehavior_AdditionalMixin {
+public abstract class ProjectileBehavior_ConfigMixin {
 
     @Unique
     private final static String ADVANCED_FIRE_PROJECTILES = LycanitesTweaks.MODID + ":advancedFireProjectiles";

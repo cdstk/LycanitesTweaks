@@ -1,4 +1,4 @@
-package lycanitestweaks.mixin.lycanitestweakscore.assetload;
+package lycanitestweaks.mixin.lycanitestweakscore.assetload.read;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.Set;
 
 @Mixin(MobEventManager.class)
-public abstract class JSONMobEvents_LycanitesTweaksMixin extends JSONLoader {
+public abstract class JSONMobEvents_ConfigMixin extends JSONLoader {
 
     @Inject(
             method = "loadAllFromJSON",

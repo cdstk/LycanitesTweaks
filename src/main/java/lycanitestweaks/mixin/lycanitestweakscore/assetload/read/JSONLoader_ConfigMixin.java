@@ -1,4 +1,4 @@
-package lycanitestweaks.mixin.lycanitestweakscore.assetload;
+package lycanitestweaks.mixin.lycanitestweakscore.assetload.read;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.Set;
 
 @Mixin(value = JSONLoader.class, priority = 999) // Run before the copy in George's mod
-public abstract class JSONLoader_LycanitesTweaksMixin {
+public abstract class JSONLoader_ConfigMixin {
 
     // Used to prepend an "!" before every addon file name
     // Literally what I used in the PR

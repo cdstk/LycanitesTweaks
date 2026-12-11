@@ -1,4 +1,4 @@
-package lycanitestweaks.mixin.lycanitestweakscore.assetload;
+package lycanitestweaks.mixin.lycanitestweakscore.assetload.read;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Random;
 
 @Mixin(DungeonTheme.class)
-public abstract class DungeonTheme_AdditionalMixin implements IDungeonTheme_AdditionalMixin {
+public abstract class DungeonTheme_ConfigMixin implements IDungeonTheme_AdditionalMixin {
 
     @Shadow(remap = false)
     public abstract IBlockState getBlockState(SectorInstance sectorInstance, char patternChar, Random random, List<ThemeBlock> blockList);
