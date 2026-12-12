@@ -32,6 +32,12 @@ public class BossGeneralConfig {
     @Config.Name("Additional Behaviors - Anti Flight Measures Position")
     public int bossAntiFlightPosY = 5;
 
+    @Config.Comment("Chance to use Anti Air Retaliation behavior when triggered.")
+    @Config.Name("Additional Behaviors - Anti Air Retaliation Chance")
+    @Config.RangeDouble(min = 0, max = 1)
+    @Config.SlidingOption
+    public float bossAntiAirChance = 0.5F;
+
     @Config.Comment({
             "Idle Reset behavior when bosses uses their idle heal when detecting no players to fight",
             "    Rahovart - Rapidly activates Phase 2 and 3 Hellfire abilities, stops at Phase 1",
@@ -54,4 +60,14 @@ public class BossGeneralConfig {
     @Config.Comment("Caps how much damage a boss can take per second. Set to 0 to disable the cap.")
     @Config.Name("Split Boss Boss Damage Cap - DPS Cap")
     public float bossDamageDPSCap = 0F;
+
+    @Config.Comment({
+            "General Bosses (Anything using DPS or Damage Caps) will have per attacker immunity frames",
+            "    Multiple players and tames may focus on a boss compared to Vanilla immunity frames limited potential to the strongest individual",
+            "    Vanilla Immunity Frames/Hurt Resistance is a window of opportunity that lets only the strongest attack go through"
+    })
+    @Config.Name("Per Entity Immunity Frames")
+    @MixinConfig.MixinToggle(defaultValue = true, lateMixin = "mixins.lycanitestweaks.feature.bossperentityiframes.json")
+    @Config.RequiresMcRestart
+    public boolean bossPerEntityIFrames = true;
 }

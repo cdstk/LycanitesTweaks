@@ -35,6 +35,25 @@ public class ExtraBossMechanicHandler {
     private static final float CHAOSORB_SPEED = 0.8F;
     private static final float LICHFIRE_SPEED = 0.1F;
 
+    public static class HurtResistance {
+        public int hurtResistantTime;
+        public float lastDamage;
+
+        public HurtResistance(int hurtResistantTime, float lastDamage) {
+            this.hurtResistantTime = hurtResistantTime;
+            this.lastDamage = lastDamage;
+        }
+
+        public void tick() {
+            if(this.hurtResistantTime > 0) this.hurtResistantTime--;
+            else this.lastDamage = 0;
+        }
+
+        public boolean canRemove() {
+            return this.hurtResistantTime == 0 && this.lastDamage == 0;
+        }
+    }
+
     /** Idle reset, higher phases harder to re-enter, no behavior after max health recovery **/
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingHeal(LivingHealEvent event) {
@@ -96,6 +115,7 @@ public class ExtraBossMechanicHandler {
             Entity attacker = event.getSource().getTrueSource();
             if(victimCreature.isBossAlways() && attacker instanceof EntityPlayer && victimCreature.playerTargets.contains(attacker)) {
                 if (!shouldPerformRetaliation(victimCreature, attacker)) return;
+                if (victim.getRNG().nextFloat() >= ForgeConfigHandler.majorFeaturesConfig.bossConfig.bossAntiAirChance) return;
 
                 if(victimCreature instanceof EntityRahovart) {
                     handleRahovartRetaliation((EntityRahovart) victimCreature, (EntityLivingBase) attacker);
