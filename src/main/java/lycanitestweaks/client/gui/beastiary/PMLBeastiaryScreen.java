@@ -97,7 +97,8 @@ public class PMLBeastiaryScreen extends BeastiaryScreen {
 		this.subspeciesList = new SubspeciesList(this, false, selectionListsWidth, subspeciesListHeight, subspeciesListY,subspeciesListY + subspeciesListHeight, this.colRightX);
 
 		this.numberField = new GuiNumberField(PMLBeastiaryScreen.NUMBER_FIELD_ID, this.getFontRenderer(), this.colRightX + selectionListsWidth + 2, subspeciesListY, selectionListsWidth, 20);
-		this.numberField.setValidator(s -> s.matches("((0(\\.\\d*)?)|(1(\\.0?)?))|()")); // All to limit a float between 0.0 and 1.0, could have used in 0-100 int
+//		this.numberField.setValidator(s -> s.matches("((0(\\.\\d*)?)|(1(\\.0?)?))|()")); // All to limit a float between 0.0 and 1.0, could have used in 0-100 int
+		this.numberField.setValidator(s -> s.matches("^(?:[0-2](?:\\.\\d*)?|3(?:\\.0*)?)?$")); // 0.0 to 3.0
 		this.numberField.setMaxStringLength(8);
 		this.numberField.setVisible(true);
 		this.numberField.setFocused(true);

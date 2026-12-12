@@ -194,14 +194,14 @@ public class PlayerMobLevelCapability implements IPlayerMobLevelCapability {
     @Override
     public void setPMLModifierForCreature(BaseCreatureEntity creature, float modifier) {
         if(creature != null) {
-            this.pmlModifiers.put(creature.creatureInfo.getName(), MathHelper.clamp(modifier, 0F, 1F));
+            this.pmlModifiers.put(creature.creatureInfo.getName(), MathHelper.clamp(modifier, 0F, 3F));
             this.syncAllModifiers();
         }
     }
 
     @Override
     public void setPMLModifierForAll(float modifier) {
-        this.defaultModifier = MathHelper.clamp(modifier, 0F, 1F);
+        this.defaultModifier = MathHelper.clamp(modifier, 0F, 3F);
         this.pmlModifiers.clear();
         this.syncAllModifiers();
     }
