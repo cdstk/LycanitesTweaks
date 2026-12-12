@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import com.lycanitesmobs.core.entity.BaseProjectileEntity;
 
 /** Homing projectile behavior based on the Vanilla Lead **/
-public class ProjectileBehaviourHomeLikeLead extends ProjectileBehaviourHomeOnEntity {
+public class InstanceBehaviourHomeLikeLead extends InstanceBehaviourHomeOnEntity {
 
     // Vanilla lead starts pulling at 6.0 blocks
     protected double pullStartDistance = 6.0D;
@@ -13,12 +13,12 @@ public class ProjectileBehaviourHomeLikeLead extends ProjectileBehaviourHomeOnEn
 
     private boolean outsideBounds = false;
 
-    public ProjectileBehaviourHomeLikeLead setPullStart(double startDistance) {
+    public InstanceBehaviourHomeLikeLead setPullStart(double startDistance) {
         this.pullStartDistance = startDistance;
         return this;
     }
 
-    public ProjectileBehaviourHomeLikeLead setForce(double force) {
+    public InstanceBehaviourHomeLikeLead setForce(double force) {
         this.force = force;
         return this;
     }
@@ -26,6 +26,11 @@ public class ProjectileBehaviourHomeLikeLead extends ProjectileBehaviourHomeOnEn
     @Override
     public void loadFromJSON(JsonObject json) {
         super.loadFromJSON(json);
+
+        if(json.has("pullStartDistance"))
+            this.pullStartDistance = json.get("pullStartDistance").getAsDouble();
+        if(json.has("force"))
+            this.force = json.get("force").getAsDouble();
     }
 
     @Override

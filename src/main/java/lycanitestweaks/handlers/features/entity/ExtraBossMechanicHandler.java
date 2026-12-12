@@ -11,7 +11,7 @@ import com.lycanitesmobs.core.entity.creature.EntityRahovart;
 import com.lycanitesmobs.core.info.projectile.ProjectileInfo;
 import com.lycanitesmobs.core.info.projectile.ProjectileManager;
 import lycanitestweaks.handlers.ForgeConfigHandler;
-import lycanitestweaks.info.projectile.behaviours.ProjectileBehaviourHomeOnEntity;
+import lycanitestweaks.info.projectile.behaviours.InstanceBehaviourHomeOnEntity;
 import lycanitestweaks.util.IBaseCreatureEntity_AnimatedGoalMixin;
 import lycanitestweaks.util.ICustomProjectileEntity_InstanceModificationMixin;
 import net.minecraft.entity.Entity;
@@ -246,7 +246,7 @@ public class ExtraBossMechanicHandler {
         if(target != null && projectile instanceof ICustomProjectileEntity_InstanceModificationMixin) {
             ICustomProjectileEntity_InstanceModificationMixin bonusEffect = (ICustomProjectileEntity_InstanceModificationMixin) projectile;
             bonusEffect.lycanitesTweaks$addBehavior(
-                    new ProjectileBehaviourHomeOnEntity()
+                    new InstanceBehaviourHomeOnEntity()
                             .setTarget(target, speed == 0F ? 1F : speed)
                             .setTickRate(tickRate)
                             .setWindUp(startupTick)

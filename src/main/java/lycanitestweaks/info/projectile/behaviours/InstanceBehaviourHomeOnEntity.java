@@ -2,7 +2,7 @@ package lycanitestweaks.info.projectile.behaviours;
 
 import com.google.gson.JsonObject;
 import com.lycanitesmobs.core.entity.BaseProjectileEntity;
-import com.lycanitesmobs.core.info.projectile.behaviours.ProjectileBehaviour;
+import lycanitestweaks.info.projectile.behaviours.base.AdditionalProjectileBehaviour;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.math.BlockPos;
@@ -10,88 +10,123 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
+import javax.annotation.Nullable;
 import java.util.List;
 
 /** Homing projectile behavior that either maintains an expected speed or uses current **/
-public class ProjectileBehaviourHomeOnEntity extends ProjectileBehaviour {
+public class InstanceBehaviourHomeOnEntity extends AdditionalProjectileBehaviour {
 
     protected Entity target = null;
-    protected Double maintainedSpeed = null;
+    private Double followSpeed = null;
 
     protected int tickRate = 1;
     protected int windUp = 0;
     protected int duration = 0;
     protected double degreesPerTick = 180;
 
-    protected boolean maintainSpeed = false; // Maintains a speed sampled when finding Target
+    protected boolean maintainSpeed = true; // Maintains a speed sampled when finding Target
     protected boolean stopAfterDamage = true; // Damage entity
     protected boolean stopAfterContact = true; // Contact with entity or block
 
-    public ProjectileBehaviourHomeOnEntity setTarget(Entity target) {
+    public InstanceBehaviourHomeOnEntity setTarget(Entity target) {
         this.target = target;
         return this;
     }
 
-    public ProjectileBehaviourHomeOnEntity setTarget(Entity target, float speed) {
+    public InstanceBehaviourHomeOnEntity setTarget(Entity target, float speed) {
         if(target != null) {
             this.setTarget(target);
-            this.setMaintainedSpeed((double) speed);
+            this.setFollowSpeed((double) speed);
         }
         return this;
     }
 
-    public ProjectileBehaviourHomeOnEntity setMaintainedSpeed(Double speed) {
-        this.maintainedSpeed = speed;
+    public InstanceBehaviourHomeOnEntity setFollowSpeed(Double speed) {
+        this.followSpeed = speed;
         return this;
     }
 
-    public ProjectileBehaviourHomeOnEntity setTickRate(int tickRate) {
+    public InstanceBehaviourHomeOnEntity setTickRate(int tickRate) {
         this.tickRate = tickRate;
         return this;
     }
 
-    public ProjectileBehaviourHomeOnEntity setWindUp(int windUp) {
+    public InstanceBehaviourHomeOnEntity setWindUp(int windUp) {
         this.windUp = windUp;
         return this;
     }
 
-    public ProjectileBehaviourHomeOnEntity setDuration(int duration) {
+    public InstanceBehaviourHomeOnEntity setDuration(int duration) {
         this.duration = duration;
         return this;
     }
 
-    public ProjectileBehaviourHomeOnEntity setTurnRate(double degreesPerTick) {
+    public InstanceBehaviourHomeOnEntity setTurnRate(double degreesPerTick) {
         this.degreesPerTick = degreesPerTick;
         return this;
     }
 
-    public ProjectileBehaviourHomeOnEntity setMaintainSpeed(boolean maintainSpeed) {
+    public InstanceBehaviourHomeOnEntity setMaintainSpeed(boolean maintainSpeed) {
         this.maintainSpeed = maintainSpeed;
         return this;
     }
 
-    public ProjectileBehaviourHomeOnEntity setStopAfterDamage(boolean stop) {
+    public InstanceBehaviourHomeOnEntity setStopAfterDamage(boolean stop) {
         this.stopAfterDamage = stop;
         return this;
     }
 
-    public ProjectileBehaviourHomeOnEntity setStopAfterContact(boolean stop) {
+    public InstanceBehaviourHomeOnEntity setStopAfterContact(boolean stop) {
         this.stopAfterContact = stop;
         return this;
     }
 
     @Override
     public void loadFromJSON(JsonObject json) {
+        if(json.has("tickRate"))
+            this.tickRate = json.get("tickRate").getAsInt();
+        if(json.has("windUp"))
+            this.windUp = json.get("windUp").getAsInt();
+        if(json.has("duration"))
+            this.duration = json.get("duration").getAsInt();
+        if(json.has("degreesPerTick"))
+            this.degreesPerTick = json.get("degreesPerTick").getAsDouble();
 
+        if(json.has("stopAfterDamage"))
+            this.stopAfterDamage = json.get("stopAfterDamage").getAsBoolean();
+        if(json.has("stopAfterContact"))
+            this.stopAfterContact = json.get("stopAfterContact").getAsBoolean();
+
+        if(json.has("followSpeed")) {
+            this.maintainSpeed = false;
+            this.followSpeed = json.get("followSpeed").getAsDouble();
+        }
+        else {
+            this.maintainSpeed = true;
+            this.followSpeed = null;
+        }
+    }
+
+    @Override
+    public void onInitialShoot(BaseProjectileEntity projectile, World world, @Nullable EntityLivingBase target) {
+        if(world.isRemote) return;
+        this.target = target;
     }
 
     @Override
     public void onProjectileUpdate(BaseProjectileEntity projectile) {
-        if(this.maintainedSpeed == null) {
-            if(this.target == null) {
-                // Do not set on spawn tick, not added to world
-                if(projectile.ticksExisted > 0) {
-                    trySelectTarget(projectile);
+        if(projectile.world.isRemote) return;
+        if(this.target == null) return;
+
+        if(this.followSpeed == null) {
+            // Do not set on spawn tick, not added to world
+            if(projectile.ticksExisted > 0) {
+                if(this.maintainSpeed) {
+                    Vec3d currentVel = new Vec3d(projectile.motionX, projectile.motionY, projectile.motionZ);
+                    this.followSpeed = currentVel.length();
+                }
+                else {
+                    this.followSpeed = 0.0D;
                 }
             }
         }
@@ -99,7 +134,7 @@ public class ProjectileBehaviourHomeOnEntity extends ProjectileBehaviour {
             if(projectile.updateTick % this.tickRate != 0) return;
             if(this.windUp != 0 && projectile.ticksExisted < this.windUp) return;
             if(this.duration != 0 && projectile.ticksExisted > this.duration) return;
-            if(this.maintainedSpeed == 0.0D) return;
+            if(this.followSpeed == 0.0D) return;
 
             headTowardsTarget(projectile);
         }
@@ -109,7 +144,6 @@ public class ProjectileBehaviourHomeOnEntity extends ProjectileBehaviour {
     public boolean canDamage(BaseProjectileEntity projectile, World world, EntityLivingBase target, boolean canDamage) {
         if(this.stopAfterContact) {
             this.target = null;
-            this.maintainedSpeed = 0.0D;
         }
         return super.canDamage(projectile, world, target, canDamage);
     }
@@ -119,7 +153,6 @@ public class ProjectileBehaviourHomeOnEntity extends ProjectileBehaviour {
         super.onProjectileImpact(projectile, world, pos);
         if(this.stopAfterContact) {
             this.target = null;
-            this.maintainedSpeed = 0.0D;
         }
     }
 
@@ -128,21 +161,6 @@ public class ProjectileBehaviourHomeOnEntity extends ProjectileBehaviour {
         super.onProjectileDamage(projectile, world, target, damage);
         if(this.stopAfterDamage) {
             this.target = null;
-            this.maintainedSpeed = 0.0D;
-        }
-    }
-
-    protected void trySelectTarget(BaseProjectileEntity projectile) {
-        EntityLivingBase entityLivingBase = projectile.getThrower();
-        if(entityLivingBase != null) {
-            this.target = entityLivingBase.getAttackingEntity();
-            if(this.maintainSpeed) {
-                Vec3d currentVel = new Vec3d(projectile.motionX, projectile.motionY, projectile.motionZ);
-                this.maintainedSpeed = currentVel.length();
-            }
-            else {
-                this.maintainedSpeed = 0.0D;
-            }
         }
     }
 
@@ -168,7 +186,7 @@ public class ProjectileBehaviourHomeOnEntity extends ProjectileBehaviour {
             Vec3d currentDir = currentSpeed > 0.001D ? currentVel.normalize() : desiredDir;
             Vec3d newDir = rotateTowards(currentDir, desiredDir, Math.toRadians(this.degreesPerTick));
 
-            double speed = this.maintainSpeed ? this.maintainedSpeed : currentSpeed;
+            double speed = this.maintainSpeed ? this.followSpeed : currentSpeed;
             projectile.motionX = newDir.x * speed;
             projectile.motionY = newDir.y * speed;
             projectile.motionZ = newDir.z * speed;

@@ -21,7 +21,8 @@
   "behaviours": [
     {
       "type": "explosion",
-      "radius": 3
+      "radius": 3,
+      "lycanitestweaks:exploderCredit": "attacker"
     },
     {
       "type": "placeBlocks",

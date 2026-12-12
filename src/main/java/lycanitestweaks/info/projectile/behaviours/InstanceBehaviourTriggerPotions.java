@@ -3,7 +3,7 @@ package lycanitestweaks.info.projectile.behaviours;
 import com.google.gson.JsonObject;
 import com.lycanitesmobs.core.entity.BaseProjectileEntity;
 import com.lycanitesmobs.core.helpers.JSONHelper;
-import com.lycanitesmobs.core.info.projectile.behaviours.ProjectileBehaviour;
+import lycanitestweaks.info.projectile.behaviours.base.AdditionalProjectileBehaviour;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -12,33 +12,19 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class ProjectileBehaviourTriggerPotions extends ProjectileBehaviour {
+public class InstanceBehaviourTriggerPotions extends AdditionalProjectileBehaviour {
 
     private final Set<Potion> effectsList = new HashSet<>();
     private boolean effectsWhitelist = false;
-    private boolean ignoreIframes = false;
 
     private boolean positive = false;
     private boolean negative = true;
     private float chance = 1.0F;
-
-    public ProjectileBehaviourTriggerPotions() {}
-
-    public ProjectileBehaviourTriggerPotions(Collection<Potion> effectsList, boolean isWhitelist, boolean ignoreIframes, boolean positive, boolean negative, float chance) {
-        this.effectsList.addAll(effectsList);
-        this.effectsWhitelist = isWhitelist;
-        this.ignoreIframes = ignoreIframes;
-
-        this.positive = positive;
-        this.negative = negative;
-        this.chance = chance;
-    }
 
     @Override
     public void loadFromJSON(JsonObject json) {
@@ -63,14 +49,6 @@ public class ProjectileBehaviourTriggerPotions extends ProjectileBehaviour {
         if(json.has("chance")){
             this.chance = json.get("chance").getAsFloat();
         }
-    }
-
-    @Override
-    public boolean canDamage(BaseProjectileEntity projectile, World world, EntityLivingBase target, boolean canDamage) {
-        if(this.ignoreIframes) {
-            this.onProjectileDamage(projectile, world, target, 0.0F);
-        }
-        return super.canDamage(projectile, world, target, canDamage);
     }
 
     @Override

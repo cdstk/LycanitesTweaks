@@ -189,12 +189,12 @@ public class Helpers {
         copy.particleType = original.particleType;
         copy.waterParticleType = original.waterParticleType;
 
-        // Apply optional config
-        copy.loadFromJSON(jsonObject);
-
         // Update
         if(!config.has("name")) config.addProperty("name", copy.getName());
         if(!config.has("chargeItemName")) config.addProperty("chargeItemName", copy.chargeItemName);
+
+        // Apply optional config
+        copy.loadFromJSON(config);
 
         return copy;
     }

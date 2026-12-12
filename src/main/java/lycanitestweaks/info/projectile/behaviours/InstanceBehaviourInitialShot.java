@@ -26,23 +26,63 @@ public class InstanceBehaviourInitialShot extends AdditionalProjectileBehaviour 
 
     // General Properties
     /** The pattern to fire projectiles in. Can be 'overhead, 'simple', 'spread', 'rapidfire', or 'ring'. **/
-    public String projectilePattern = "simple";
+    protected String projectilePattern = "simple";
 
     /** How many projectiles to fire per round. **/
-    public int count = 1;
+    protected int count = 1;
 
     /** The x spread for the spread projectile pattern. **/
-    public double spreadX = 45.0D;
+    protected double spreadX = 45.0D;
 
     /** The y spread for the spread projectile pattern. **/
-    public double spreadY = 10.0D;
+    protected double spreadY = 10.0D;
 
     /** The range in degrees for the ring pattern. **/
-    public double ringRange = 0;
+    protected double ringRange = 0;
 
-    float velocity = 1F;
-    float scale = 1F;
-    float inaccuracy = 0F;
+    protected float velocity = 1F;
+    protected float scale = 1F;
+    protected float inaccuracy = 0F;
+
+    public InstanceBehaviourInitialShot setProjectilePattern(String pattern) {
+        this.projectilePattern = pattern;
+        return this;
+    }
+
+    public InstanceBehaviourInitialShot setProjectileCount(int count) {
+        this.count = count;
+        return this;
+    }
+
+    public InstanceBehaviourInitialShot setSpreadX(double spread) {
+        this.spreadX = spread;
+        return this;
+    }
+
+    public InstanceBehaviourInitialShot setSpreadY(double spread) {
+        this.spreadY = spread;
+        return this;
+    }
+
+    public InstanceBehaviourInitialShot setRingRange(double range) {
+        this.ringRange = range;
+        return this;
+    }
+
+    public InstanceBehaviourInitialShot setVelocity(float velocity) {
+        this.velocity = velocity;
+        return this;
+    }
+
+    public InstanceBehaviourInitialShot setScale(float scale) {
+        this.scale = scale;
+        return this;
+    }
+
+    public InstanceBehaviourInitialShot setInaccuracy(float inaccuracy) {
+        this.inaccuracy = inaccuracy;
+        return this;
+    }
 
     @Override
     public void loadFromJSON(JsonObject json) {

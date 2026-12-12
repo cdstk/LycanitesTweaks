@@ -23,34 +23,10 @@ public class InstanceBehaviourForcePull extends AdditionalProjectileBehaviour {
 
     protected String trigger = "onUpdate";
 
-    public boolean windUpForce = false;
-    public boolean dismountTargets = false;
+    protected boolean windUpForce = false;
+    protected boolean dismountTargets = false;
 
-    public String entityToFollow = "self";
-
-    @Override
-    public void loadFromJSON(JsonObject json) {
-        if(json.has("duration"))
-            this.duration = json.get("duration").getAsInt();
-        if(json.has("windUp"))
-            this.windUp = json.get("windUp").getAsInt();
-
-        if(json.has("range"))
-            this.range = json.get("range").getAsFloat();
-        if(json.has("force"))
-            this.force = json.get("force").getAsFloat();
-
-        if(json.has("onTrigger"))
-            this.trigger = json.get("onTrigger").getAsString();
-
-        if(json.has("windUpForce"))
-            this.windUpForce = json.get("windUpForce").getAsBoolean();
-        if(json.has("dismountTargets"))
-            this.dismountTargets = json.get("dismountTargets").getAsBoolean();
-
-        if(json.has("entityToFollow"))
-            this.entityToFollow = json.get("entityToFollow").toString();
-    }
+    protected String entityToFollow = "self";
 
     public InstanceBehaviourForcePull setDuration(int duration) {
         this.duration = duration;
@@ -85,6 +61,35 @@ public class InstanceBehaviourForcePull extends AdditionalProjectileBehaviour {
     public InstanceBehaviourForcePull setDismountTargets(boolean dismountTargets) {
         this.dismountTargets = dismountTargets;
         return this;
+    }
+
+    public InstanceBehaviourForcePull setEntityToFollow(String entityToFollow) {
+        this.entityToFollow = entityToFollow;
+        return this;
+    }
+
+    @Override
+    public void loadFromJSON(JsonObject json) {
+        if(json.has("duration"))
+            this.duration = json.get("duration").getAsInt();
+        if(json.has("windUp"))
+            this.windUp = json.get("windUp").getAsInt();
+
+        if(json.has("range"))
+            this.range = json.get("range").getAsFloat();
+        if(json.has("force"))
+            this.force = json.get("force").getAsFloat();
+
+        if(json.has("onTrigger"))
+            this.trigger = json.get("onTrigger").getAsString();
+
+        if(json.has("windUpForce"))
+            this.windUpForce = json.get("windUpForce").getAsBoolean();
+        if(json.has("dismountTargets"))
+            this.dismountTargets = json.get("dismountTargets").getAsBoolean();
+
+        if(json.has("entityToFollow"))
+            this.entityToFollow = json.get("entityToFollow").toString();
     }
 
     @Override

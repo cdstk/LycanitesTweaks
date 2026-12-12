@@ -195,30 +195,29 @@ public abstract class CustomProjectileEntity_ConfigMixin extends BaseProjectileE
     @Override
     public void lycanitesTweaks$applyProjectileInfoOverride(ProjectileInfo override) {
         this.lycanitesTweaks$projectileInfoOverride = override;
-//        if(this.lycanitesTweaks$projectileInfoOverride == null) {
-//            return;
-//        }
+        if(this.lycanitesTweaks$projectileInfoOverride == null) {
+            return;
+        }
 
-        // It's all public so no fancy setter needed
-//        // Stats:
-//        this.projectileLife = this.lycanitesTweaks$projectileInfoOverride.lifetime;
-//        this.setDamage(this.lycanitesTweaks$projectileInfoOverride.damage);
-//        this.setPierce(this.lycanitesTweaks$projectileInfoOverride.pierce);
-//        this.knockbackChance = this.lycanitesTweaks$projectileInfoOverride.knockbackChance;
-//        this.weight = this.lycanitesTweaks$projectileInfoOverride.weight;
-//
-//        // Visual:
-//        this.rollSpeed = this.lycanitesTweaks$projectileInfoOverride.rollSpeed;
-//        if(this.rollSpeed > 0 && this.rand.nextBoolean()) {
-//            this.rollSpeed = -this.rollSpeed;
-//        }
-//
-//        // Flags:
-//        this.waterProof = this.lycanitesTweaks$projectileInfoOverride.waterproof;
-//        this.lavaProof = this.lycanitesTweaks$projectileInfoOverride.lavaproof;
-//        this.cutsGrass = this.lycanitesTweaks$projectileInfoOverride.cutGrass;
-//        this.ripper = this.lycanitesTweaks$projectileInfoOverride.ripper;
-//        this.pierceBlocks = this.lycanitesTweaks$projectileInfoOverride.pierceBlocks;
-//        this.animationFrameMax = this.lycanitesTweaks$projectileInfoOverride.animationFrames;
+        // Stats:
+        this.projectileLife = this.lycanitesTweaks$projectileInfoOverride.lifetime;
+        this.setDamage(this.lycanitesTweaks$projectileInfoOverride.damage);
+        this.setPierce(this.lycanitesTweaks$projectileInfoOverride.pierce);
+        this.knockbackChance = this.lycanitesTweaks$projectileInfoOverride.knockbackChance;
+        this.weight = this.lycanitesTweaks$projectileInfoOverride.weight;
+
+        // Visual:
+        this.rollSpeed = this.lycanitesTweaks$projectileInfoOverride.rollSpeed;
+        if(this.rollSpeed > 0 && this.rand.nextBoolean()) {
+            this.rollSpeed = -this.rollSpeed;
+        }
+
+        // Flags:
+        this.waterProof = this.lycanitesTweaks$projectileInfoOverride.waterproof;
+        this.lavaProof = this.lycanitesTweaks$projectileInfoOverride.lavaproof;
+        this.cutsGrass = this.lycanitesTweaks$projectileInfoOverride.cutGrass;
+        this.ripper = this.lycanitesTweaks$projectileInfoOverride.ripper;
+        this.pierceBlocks = this.lycanitesTweaks$projectileInfoOverride.pierceBlocks;
+        this.animationFrameMax = this.lycanitesTweaks$projectileInfoOverride.animationFrames;
     }
 }

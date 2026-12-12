@@ -8,6 +8,8 @@
   "mixinextras": {"minVersion": "0.5.0"},
   "mixins": [
     "assetload.MobSpawn_AdditionalMixin",
+    "assetload.ProjectileBehaviourExplosion_ConfigMixin",
+    "assetload.ProjectileEquipmentFeature_ConfigMixin",
     "assetload.read.DungeonTheme_ConfigMixin",
     "assetload.read.JSONDungeons_ConfigMixin",
     "assetload.read.JSONLoader_ConfigMixin",
