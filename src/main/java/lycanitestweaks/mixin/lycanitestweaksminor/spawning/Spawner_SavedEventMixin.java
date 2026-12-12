@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(Spawner.class)
+@Mixin(value = Spawner.class, priority = 1001)
 public abstract class Spawner_SavedEventMixin {
 
     @Shadow(remap = false) public String eventName;
