@@ -8,7 +8,6 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Slice;
 
 @Mixin(BaseProjectileEntity.class)
 public abstract class BaseProjectileEntity_MobDamageSourceMixin extends EntityThrowable {
@@ -19,21 +18,13 @@ public abstract class BaseProjectileEntity_MobDamageSourceMixin extends EntityTh
 
     @ModifyExpressionValue(
             method = "onImpact",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;causeThrownDamage(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/DamageSource;"),
-            slice = @Slice(
-                    from = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;causeThrownDamage(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/DamageSource;", ordinal = 0),
-                    to = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;causeThrownDamage(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/DamageSource;", ordinal = 1)
-            )
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;causeThrownDamage(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/DamageSource;")
     )
-    private DamageSource lycanitesTweaks_lycanitesMobsBaseProjectileEntity_updateDamageSourcePierce(DamageSource original){
-        return DamageSources.causeMobProjectileDamage(original.getImmediateSource(), original.getTrueSource()).setDamageBypassesArmor().setDamageIsAbsolute();
-    }
+    private DamageSource lycanitesTweaks_lycanitesMobsBaseProjectileEntity_onImpactTypeMob(DamageSource original){
+        DamageSource replace = DamageSources.causeMobProjectileDamage(original.getImmediateSource(), original.getTrueSource());
+        if(original.isUnblockable()) replace.setDamageBypassesArmor();
+        if(original.isDamageAbsolute()) replace.setDamageIsAbsolute();
 
-    @ModifyExpressionValue(
-            method = "onImpact",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;causeThrownDamage(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/DamageSource;", ordinal = 2)
-    )
-    private DamageSource lycanitesTweaks_lycanitesMobsBaseProjectileEntity_updateDamageSource(DamageSource original){
-        return DamageSources.causeMobProjectileDamage(original.getImmediateSource(), original.getTrueSource());
+        return replace;
     }
 }

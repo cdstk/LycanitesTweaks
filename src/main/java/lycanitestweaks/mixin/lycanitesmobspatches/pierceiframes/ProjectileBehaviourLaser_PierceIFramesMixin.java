@@ -8,9 +8,11 @@ import com.lycanitesmobs.core.entity.BaseProjectileEntity;
 import com.lycanitesmobs.core.info.projectile.behaviours.ProjectileBehaviourLaser;
 import lycanitestweaks.util.DamageSources;
 import net.minecraft.entity.Entity;
+import net.minecraft.util.DamageSource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @Mixin(ProjectileBehaviourLaser.class)
@@ -27,11 +29,27 @@ public abstract class ProjectileBehaviourLaser_PierceIFramesMixin {
         return true;
     }
 
+    @Redirect(
+            method = "updateDamage",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;setDamageBypassesArmor()Lnet/minecraft/util/DamageSource;", ordinal = 0)
+    )
+    private DamageSource lycanitesTweaks_lycanitesMobsProjectileBehaviourLaser_attackEntityAsMobDamageSourceUnmodifiedArmor(DamageSource instance){
+        return instance;
+    }
+
+    @Redirect(
+            method = "updateDamage",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;setDamageIsAbsolute()Lnet/minecraft/util/DamageSource;", ordinal = 0)
+    )
+    private DamageSource lycanitesTweaks_lycanitesMobsProjectileBehaviourLaser_attackEntityAsMobDamageSourceUnmodifiedAbsolute(DamageSource instance){
+        return instance;
+    }
+
     @ModifyArgs(
             method = "updateDamage",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;attackEntityFrom(Lnet/minecraft/util/DamageSource;F)Z", ordinal = 0)
     )
     private void lycanitesTweaks_lycanitesMobsProjectileBehaviourLaser_updateDamageRehandlePierceAttack(Args args, @Local(argsOnly = true) BaseProjectileEntity projectile, @Local(argsOnly = true) Entity target, @Local(name = "pierceDamage") double pierceDamage){
-        args.set(0, DamageSources.rehandlePierceAttackThrown(target, projectile, args.get(0), args.get(1), pierceDamage));
+        DamageSources.rehandleLycanitesPierce(target, projectile, args.get(0), args.get(1), pierceDamage);
     }
 }

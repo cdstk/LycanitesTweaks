@@ -8,7 +8,6 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Slice;
 
 @Mixin(EntityProjectileLaser.class)
 public abstract class EntityProjectileLaser_MobDamageSourceMixin extends BaseProjectileEntity {
@@ -19,21 +18,13 @@ public abstract class EntityProjectileLaser_MobDamageSourceMixin extends BasePro
 
     @ModifyExpressionValue(
             method = "updateDamage",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;causeThrownDamage(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/DamageSource;"),
-            slice = @Slice(
-                    from = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;causeThrownDamage(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/DamageSource;", ordinal = 0),
-                    to = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;causeThrownDamage(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/DamageSource;", ordinal = 1)
-            )
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;causeThrownDamage(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/DamageSource;")
     )
-    private DamageSource lycanitesTweaks_lycanitesMobsEntityProjectileLaser_updateDamageSourcePierce(DamageSource original){
-        return DamageSources.causeMobProjectileDamage(original.getImmediateSource(), original.getTrueSource()).setDamageBypassesArmor().setDamageIsAbsolute();
-    }
+    private DamageSource lycanitesTweaks_lycanitesMobsEntityProjectileLaser_updateDamageTypeMob(DamageSource original){
+        DamageSource replace = DamageSources.causeMobProjectileDamage(original.getImmediateSource(), original.getTrueSource());
+        if(original.isUnblockable()) replace.setDamageBypassesArmor();
+        if(original.isDamageAbsolute()) replace.setDamageIsAbsolute();
 
-    @ModifyExpressionValue(
-            method = "updateDamage",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/DamageSource;causeThrownDamage(Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/DamageSource;", ordinal = 2)
-    )
-    private DamageSource lycanitesTweaks_lycanitesMobsEntityProjectileLaser_updateDamageSource(DamageSource original){
-        return DamageSources.causeMobProjectileDamage(original.getImmediateSource(), original.getTrueSource());
+        return replace;
     }
 }

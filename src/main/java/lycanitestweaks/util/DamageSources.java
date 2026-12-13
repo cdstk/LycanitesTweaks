@@ -2,7 +2,6 @@ package lycanitestweaks.util;
 
 import com.lycanitesmobs.core.entity.BaseCreatureEntity;
 import com.lycanitesmobs.core.entity.BaseProjectileEntity;
-import lycanitestweaks.handlers.features.entity.AttributesHandler;
 import lycanitestweaks.util.damagesource.BaseProjectileDamageSource;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.projectile.EntityThrowable;
@@ -18,71 +17,93 @@ public class DamageSources {
         return new BaseProjectileDamageSource(damageSource.damageType, damageSource.getImmediateSource(), damageSource.getTrueSource()).setProjectile();
     }
 
-    public static  DamageSource rehandlePierceAttackMob(Entity target, BaseCreatureEntity attacker, DamageSource piercingSource, float amount, double pierceDamage){
-        float pierce = (float) Math.min(pierceDamage, amount);
+    /**
+     *
+     * @param target Entity being damage
+     * @param attacker Entity dealing damage
+     * @param vanillaSource Damage Source with piercing properties
+     * @param damageAmount Vanilla Damage
+     * @param pierceDamage Piercing Damage already reduced by Shielding
+     * @return
+     */
+    public static void rehandleLycanitesPierce(Entity target, Entity attacker, DamageSource vanillaSource, float damageAmount, double pierceDamage) {
+        if(attacker instanceof BaseCreatureEntity)
+            handlePierceAttackMob(target, (BaseCreatureEntity) attacker, vanillaSource, damageAmount, pierceDamage);
+        if(attacker instanceof BaseProjectileEntity)
+            handlePierceAttackThrown(target, (BaseProjectileEntity) attacker, vanillaSource, damageAmount, pierceDamage);
+    }
 
-        if(piercingSource instanceof IDamageSource_UnsetPropertiesMixin) {
-            IDamageSource_UnsetPropertiesMixin settable = (IDamageSource_UnsetPropertiesMixin) piercingSource;
+    private static boolean handlePierceAttack(Entity target, DamageSource nonPiercingSource, float damageAmount, float pierceAmount) {
+        if(nonPiercingSource instanceof IDamageSource_UnsetPropertiesMixin) {
+            IDamageSource_UnsetPropertiesMixin settable = (IDamageSource_UnsetPropertiesMixin) nonPiercingSource;
 
-            if(pierceDamage > 0 && pierce != amount) {
-                target.attackEntityFrom(piercingSource, pierce);
-                settable.lycanitesTweaks$unsetDamageIsAbsolute();
-                settable.lycanitesTweaks$unsetDamageBypassesArmor();
+            // No preemptive, entirely pierce
+            if(pierceAmount >= damageAmount) {
+                nonPiercingSource.setDamageBypassesArmor();
+                nonPiercingSource.setDamageIsAbsolute();
             }
-
-            return piercingSource;
+            else {
+                // Do preemptive
+                if(pierceAmount > 0) {
+                    settable.lycanitesTweaks$unsetDamageBypassesArmor();
+                    settable.lycanitesTweaks$unsetDamageIsAbsolute();
+                    target.attackEntityFrom(nonPiercingSource, pierceAmount);
+                    settable.lycanitesTweaks$unsetDamageBypassesArmor();
+                    settable.lycanitesTweaks$unsetDamageIsAbsolute();
+                }
+                // No preemptive, just use vanilla
+                else {
+                    // Pass back to original
+                }
+            }
+            return true;
         }
-        else {
-            DamageSource vanillaSource = attacker.getDamageSource(null, false);
-            if(pierceDamage > 0 ) {
-                vanillaSource = AttributesHandler.doPreemptivePierceAttack(
-                        target,
-                        AttributesHandler.causeMeleePierceDamage(attacker, vanillaSource.getDamageType()),
-                        vanillaSource,
-                        (float) Math.min(pierceDamage, amount),
-                        amount
-                );
+        return false;
+    }
+
+    private static void handlePierceAttackMob(Entity target, BaseCreatureEntity attacker, DamageSource vanillaSource, float damageAmount, double pierceDamage){
+        float pierceAmount = (float) Math.min(pierceDamage, damageAmount);
+
+        if(!handlePierceAttack(target, vanillaSource, damageAmount, pierceAmount)) {
+            // No preemptive, entirely pierce
+            if(damageAmount <= pierceAmount) {
+                vanillaSource.setDamageBypassesArmor();
+                vanillaSource.setDamageIsAbsolute();
             }
-            return vanillaSource;
+            else {
+                // Do preemptive
+                if(pierceAmount > 0) {
+                    DamageSource preemptiveSource = attacker.getDamageSource(null, false).setDamageBypassesArmor().setDamageIsAbsolute();
+                    target.attackEntityFrom(preemptiveSource, pierceAmount);
+                }
+                // No preemptive, just use vanilla
+                else {
+                    // Pass back to original
+                }
+            }
         }
     }
 
-    public static DamageSource rehandlePierceAttackThrown(Entity target, EntityThrowable projectile, DamageSource piercingSource, float amount, double pierceDamage){
-        float pierce = (float) Math.min(pierceDamage, amount);
-        boolean isBlocked = projectile instanceof BaseProjectileEntity && ((BaseProjectileEntity) projectile).isBlockedByEntity(target, projectile.getPositionVector());
+    private static void handlePierceAttackThrown(Entity target, EntityThrowable projectile, DamageSource vanillaSource, float damageAmount, double pierceDamage){
+        float pierceAmount = (float) Math.min(pierceDamage, damageAmount);
 
-        if(piercingSource instanceof IDamageSource_UnsetPropertiesMixin) {
-            IDamageSource_UnsetPropertiesMixin settable = (IDamageSource_UnsetPropertiesMixin) piercingSource;
-
-            // No preemptive, remove pierce
-            if(isBlocked || pierce == 0) {
-                settable.lycanitesTweaks$unsetDamageIsAbsolute();
-                settable.lycanitesTweaks$unsetDamageBypassesArmor();
-            }
-            // Do preemptive, remove pierce
-            else if(pierceDamage > 0) {
-                target.attackEntityFrom(piercingSource, pierce);
-                settable.lycanitesTweaks$unsetDamageIsAbsolute();
-                settable.lycanitesTweaks$unsetDamageBypassesArmor();
-            }
+        if(!handlePierceAttack(target, vanillaSource, damageAmount, pierceAmount)) {
             // No preemptive, entirely pierce
+            if(damageAmount <= pierceAmount) {
+                vanillaSource.setDamageBypassesArmor();
+                vanillaSource.setDamageIsAbsolute();
+            }
             else {
-
+                // Do preemptive
+                if(pierceAmount > 0) {
+                    DamageSource preemptiveSource = DamageSource.causeThrownDamage(projectile, projectile.getThrower()).setDamageBypassesArmor().setDamageIsAbsolute();
+                    target.attackEntityFrom(preemptiveSource, pierceAmount);
+                }
+                // No preemptive, just use vanilla
+                else {
+                    // Pass back to original
+                }
             }
-            return piercingSource;
-        }
-        else {
-            DamageSource vanillaSource = DamageSource.causeThrownDamage(projectile, projectile.getThrower());;
-            if(pierceDamage > 0 && !isBlocked) {
-                vanillaSource = AttributesHandler.doPreemptivePierceAttack(
-                        target,
-                        AttributesHandler.causeProjectilePierceDamage(projectile.getThrower(), projectile, vanillaSource.getDamageType()),
-                        vanillaSource,
-                        pierce,
-                        amount
-                );
-            }
-            return vanillaSource;
         }
     }
 }
