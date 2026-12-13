@@ -3,11 +3,15 @@
 # Lycanites Tweaks Added
 subtitles.mobevent.lycanitestweaks_witheringheights=Withering Heights
 # Shared CustomProjectileEntity class
+entity.demonicchaoslaser.name=Chaos Laser
 entity.demonicchaosorb.name=Chaos Orb
 entity.demonicchaosorb.impact=Chaos Orb hits
-entity.demonicchaoslaser.name=Chaos Laser
+entity.demonicshockspark.name=Demonic Spark
+entity.lichlobdarklings.name=Lob Darklings
 entity.lichshadowfire.name=Shadowfire
 entity.lichshadowfire.impact=Shadowfire hits
+entity.lichspectralbolt.name=Spectral Bolt
+entity.sigilhellfireball.name=Hellfireball
 entity.sigilwraithskull.name=Wraith Skull
 entity.sigilwraithskull.impact=Wraith Skull hits
 

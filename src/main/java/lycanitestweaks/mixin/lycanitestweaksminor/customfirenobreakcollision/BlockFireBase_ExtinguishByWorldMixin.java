@@ -1,5 +1,6 @@
 package lycanitestweaks.mixin.lycanitestweaksminor.customfirenobreakcollision;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import com.lycanitesmobs.core.block.BlockBase;
 import com.lycanitesmobs.core.block.BlockFireBase;
 import com.lycanitesmobs.core.info.ModInfo;
@@ -25,8 +26,8 @@ public abstract class BlockFireBase_ExtinguishByWorldMixin extends BlockBase {
 
     // TODO Split into explicit patch config
 
-    @Shadow(remap = false)
-    protected abstract boolean canNeighborCatchFire(World worldIn, BlockPos pos);
+    @Shadow(remap = false) public int agingRate;
+    @Shadow(remap = false) protected abstract boolean canNeighborCatchFire(World worldIn, BlockPos pos);
 
     public BlockFireBase_ExtinguishByWorldMixin(Material material, ModInfo group, String name) {
         super(material, group, name);
@@ -72,7 +73,10 @@ public abstract class BlockFireBase_ExtinguishByWorldMixin extends BlockBase {
             at = @At(value = "INVOKE", target = "Ljava/lang/Math;max(II)I"),
             index = 0
     )
-    private int lycanitesTweaks_lycanitesMobsBlockFireBase_updateTickClampAge(int variable){
+    private int lycanitesTweaks_lycanitesMobsBlockFireBase_updateTickClampAge(int variable, @Local int age){
+        if(this.agingRate != 0) {
+            variable = Math.max(age + 1, variable); // Always at least +1 age if set
+        }
         return Math.min(variable, 15);
     }
 

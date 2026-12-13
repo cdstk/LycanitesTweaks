@@ -19,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ProjectileBehaviourPlaceBlocks_SideFixMixin {
 
     @Shadow(remap = false) public double chance;
+    @Shadow(remap = false) public int radius;
     @Shadow(remap = false) public int height;
 
     @Inject(
@@ -28,9 +29,9 @@ public abstract class ProjectileBehaviourPlaceBlocks_SideFixMixin {
     )
     private void lycanitesTweaks_lycanitesMobsProjectileBehaviourPlaceBlocks_onProjectileImpactVerticalFire(BaseProjectileEntity projectile, World world, BlockPos pos, CallbackInfo ci, @Local Block block, @Local IBlockState blockState){
         if(block instanceof BlockFire || block instanceof BlockFireBase) {
-            for(int x = -this.height; x < this.height + 1; x++) {
-                for(int y = -this.height; y < this.height + 1; y++) {
-                    for(int z = -this.height; z < this.height + 1; z++) {
+            for(int x = -this.radius + 1; x < this.radius; x++) {
+                for(int y = this.height - 1; y < this.height; y++) {
+                    for(int z = -this.radius + 1; z < this.radius; z++) {
                         BlockPos placePos = pos.add(x, y, z);
                         if (projectile.canDestroyBlock(placePos) && (this.chance >= 1 || this.chance >= world.rand.nextDouble()) && block.canPlaceBlockAt(world, placePos)) {
                             world.setBlockState(placePos, blockState);

@@ -239,7 +239,7 @@ public class PatchConfig {
             "Fix Projectiles that place fire being unable to be configured to place fire on the side of blocks correctly.",
             "For Fire Blocks:",
             "    \"solidSurface\" setting will be ignored",
-            "    \"height\" is used for radius and height of area to place fire",
+            "    Uses configured radius and height for area to place fire",
             "    Fire is only placed if next to a burnable block"
     })
     @Config.Name("Fix Projectile Fire Placing On Burnable Side")
