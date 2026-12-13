@@ -82,8 +82,8 @@ def optionalImplementation = [
         "curse.maven:potioncore-${potioncore_version}",
         "curse.maven:reachfix-${reachfix_version}",
         "curse.maven:rlcombat-${rlcombat_version}",
-//        "curse.maven:rltweaker2-${rltweaker_version}",  // Disable the BetterCombat patches, they are removed indev
-        "libs:RLTweaker:1.12.2-0.7.5-indev", // I got tired of generating a config
+        "curse.maven:rltweaker2-${rltweaker_version}",  // Disable the BetterCombat patches, they are removed indev
+//        "libs:RLTweaker:1.12.2-0.7.5-indev", // I got tired of generating a config
         "curse.maven:shieldbreak-${shieldbreak_version}",
         "curse.maven:so-many-enchantments-${sme_version}",
         "curse.maven:scape-and-run-parasites-${srparasites_version}",
