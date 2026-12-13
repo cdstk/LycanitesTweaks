@@ -8,6 +8,16 @@ import net.minecraftforge.common.config.Config;
 public class BossGeneralConfig {
 
     @Config.Comment({
+            "Boss Arenas will generate on a grid spaced by their radius or width.",
+            "    The summoning fire effect damage will also be disable incase players stand where it spawns",
+            "    Players may sneak when using a Soulkey to use the original behavior"
+    })
+    @Config.Name("Arenas Generate On Grid")
+    @MixinConfig.MixinToggle(defaultValue = true, lateMixin = "mixins.lycanitestweaks.feature.bossarenagrid.json")
+    @Config.RequiresMcRestart
+    public boolean arenaGenerateGrid = true;
+
+    @Config.Comment({
             "Enable additional generic boss behaviors:",
             "Anti Air Retaliation, progresses Boss mechanics per hit taken",
             "    Rahovart - Sacrifices minions to power Hellfire abilities.",
