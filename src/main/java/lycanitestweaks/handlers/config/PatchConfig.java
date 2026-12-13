@@ -42,6 +42,16 @@ public class PatchConfig {
     @MixinConfig.MixinToggle(defaultValue = true, lateMixin = "mixins.lycanitestweaks.patches.assetmanagerreload.json")
     public boolean fixAssetManagerReloading = true;
 
+    @Config.Comment({
+            "Fix inconsistent behavior of Lycanites Custom Fires not acting like Vanilla Fire.",
+            "    Affects placement behavior, such as being able to float in air",
+            "    Affects neighbor update behavior, such as burning away a connected block"
+    })
+    @Config.Name("Fix Lycanites Fire Tick Behavior")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(defaultValue = true, lateMixin = "mixins.lycanitestweaks.patches.firevanillatick.json")
+    public boolean fixFireVanillaTick = true;
+
     @Config.Comment("Fix Concapede Segments and Krakes not interacting with clientside mods due to the line of sight check being replaced for AI targeting reasons.")
     @Config.Name("Fix Client Entity Line Of Sight Raytrace")
     @Config.RequiresMcRestart

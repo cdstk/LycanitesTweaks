@@ -6,8 +6,8 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "core.fluid.BlockFluidBase_BlockLiquidHandlingMixin",
-    "core.fluid.BlockFluidBases_VanillaMixMixin"
+    "core.block.BlockFluidBase_BlockLiquidHandlingMixin",
+    "core.block.BlockFluidBases_VanillaMixMixin"
   ],
   "injectors": {
     "maxShiftBy": 10

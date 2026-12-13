@@ -1,4 +1,4 @@
-package lycanitestweaks.mixin.lycanitesmobspatches.core.fluid;
+package lycanitestweaks.mixin.lycanitesmobspatches.core.block;
 
 import com.lycanitesmobs.core.block.BlockFluidBase;
 import com.lycanitesmobs.core.block.fluid.BlockFluidAcid;
