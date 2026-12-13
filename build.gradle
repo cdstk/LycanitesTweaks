@@ -75,6 +75,7 @@ def optionalImplementation = [
         "curse.maven:collision-damage-${collisiondamage_version}",
         "curse.maven:distinct-damage-descriptions-${ddd_version}",
         "curse.maven:electroblobs-wizardry-${ebw_version}",
+        "curse.maven:first-aid-${firstaid_version}",
         "curse.maven:in-control-${incontrol_version}",
         "curse.maven:jei-${jei_version}",
         "curse.maven:potioncore-${potioncore_version}",

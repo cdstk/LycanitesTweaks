@@ -13,6 +13,7 @@ public abstract class ModLoadedUtil {
     public static final String CHAMPIONS_MODID = "champions";
     public static final String CLAIMIT_MODID = "claimitapi";
     public static final String COLLISIONDAMAGE_MODID = "collisiondamage";
+    public static final String FIRSTAID_MODID = "firstaid";
     public static final String INCONTROL_MODID = "incontrol";
     public static final String INFERNALMOBS_MODID = "infernalmobs";
     public static final String SHIELDBREAK_MODID = "shieldbreak";

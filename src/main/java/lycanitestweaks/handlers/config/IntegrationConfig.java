@@ -98,6 +98,18 @@ public class IntegrationConfig {
     @MixinConfig.MixinToggle(lateMixin = "mixins.lycanitestweaks.featureclientbeastiaryddd.json", defaultValue = true)
     public boolean beastiaryGUIDDD = true;
 
+    @Config.Comment({
+            "Allows Lycanites entity melee attacks to use First Aid's AABB check for melee body part targeting.",
+            "First Aid only checks for EntityMob and usage of vanilla's AttackMeleeGoal, which Lycanites entities fails both conditions.",
+            "Mob Height and Height Positions will be considered instead of First Aid defaulting to a random body part chosen.",
+            "Taller Lycanites will more likely hit the head while shorter will hit the feet first."
+    })
+    @Config.Name("First Aid Lycanites Melee Fix (First Aid)")
+    @Config.RequiresMcRestart
+    @MixinConfig.CompatHandling(modid = ModLoadedUtil.FIRSTAID_MODID, desired = true, warnIngame = false, reason = "Requires mod to properly function")
+    @MixinConfig.MixinToggle(lateMixin = "mixins.lycanitestweaks.firstaid.melee.json", defaultValue = true)
+    public boolean firstAidMeleeFix = true;
+
     public static final String ADD_INF_SPAWNER = "I&F Copper and Lightning JSON Spawner (Ice and Fire)";
     @Config.Comment("Load a 1% chance 6400 tick cycling rain+storm spawner for 'iceandfire:lightningdragon'.\n" +
             "This will try to spawn a copper armored stage 5 dragon for any Ice and Fire version that uses this mobId.\n" +

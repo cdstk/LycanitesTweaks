@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "lycanitestweaks.mixin.firstaid",
+  "refmap": "mixins.lycanitestweaks.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "PlayerSizeHelper_MeleeMixin"
+  ],
+  "injectors": {
+    "maxShiftBy": 10
+  }
+}
