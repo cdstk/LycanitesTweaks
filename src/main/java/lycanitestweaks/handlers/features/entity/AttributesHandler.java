@@ -68,16 +68,17 @@ public abstract class AttributesHandler {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLivingDamage(LivingDamageEvent event) {
         EntityLivingBase victim = event.getEntityLiving();
+        if(event.getAmount() <= 1F) return;
         if(victim instanceof BaseCreatureEntity) return;
 
         IAttributeInstance defense = victim.getEntityAttribute(BaseCreatureEntity.DEFENSE);
-        if(defense != null && event.getAmount() > 1F) {
+        if(defense != null) {
             float damageReduction = (float) defense.getAttributeValue();
-            if(victim.isActiveItemStackBlocking()) {
-                damageReduction = Math.max(1, damageReduction);
-                damageReduction *= 4F;
+            if(damageReduction > 1F) {
+                if(victim.isActiveItemStackBlocking()) damageReduction *= 4F;
+
+                event.setAmount(Math.max(1F, event.getAmount() - damageReduction));
             }
-            event.setAmount(Math.max(1F, event.getAmount() - damageReduction));
         }
     }
 

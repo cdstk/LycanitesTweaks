@@ -45,8 +45,8 @@ public class DamageSources {
             else {
                 // Do preemptive
                 if(pierceAmount > 0) {
-                    settable.lycanitesTweaks$unsetDamageBypassesArmor();
-                    settable.lycanitesTweaks$unsetDamageIsAbsolute();
+                    nonPiercingSource.setDamageBypassesArmor();
+                    nonPiercingSource.setDamageIsAbsolute();
                     target.attackEntityFrom(nonPiercingSource, pierceAmount);
                     settable.lycanitesTweaks$unsetDamageBypassesArmor();
                     settable.lycanitesTweaks$unsetDamageIsAbsolute();
