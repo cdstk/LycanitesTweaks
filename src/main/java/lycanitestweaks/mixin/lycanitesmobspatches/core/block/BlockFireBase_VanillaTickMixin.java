@@ -1,5 +1,6 @@
 package lycanitestweaks.mixin.lycanitesmobspatches.core.block;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.lycanitesmobs.core.block.BlockBase;
 import com.lycanitesmobs.core.block.BlockFireBase;
@@ -7,10 +8,12 @@ import com.lycanitesmobs.core.info.ModInfo;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Blocks;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -50,6 +53,14 @@ public abstract class BlockFireBase_VanillaTickMixin extends BlockBase {
             world.setBlockToAir(pos);
             ci.cancel();
         }
+    }
+
+    @ModifyExpressionValue(
+            method = "updateTick",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/block/state/IBlockState;getValue(Lnet/minecraft/block/properties/IProperty;)Ljava/lang/Comparable;", ordinal = 0)
+    )
+    private Comparable<Boolean> lycanitesTweaks_lycanitesMobsBlockFireBase_updateTickCheckerboardStatic(Comparable<Boolean> isStatic, @Local(argsOnly = true) BlockPos pos, @Local(argsOnly = true) IBlockState blockState){
+        return isStatic.equals(true) && lycanitesTweaks$isAllowedStaticCheckerboard(pos);
     }
 
     @Inject(
@@ -97,7 +108,27 @@ public abstract class BlockFireBase_VanillaTickMixin extends BlockBase {
     )
     public void lycanitesTweaks_lycanitesMobsBlockFireBase_neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos triggerPos, CallbackInfo ci){
         if(!world.getBlockState(pos.down()).isTopSolid() && !this.canNeighborCatchFire(world, pos)) {
-            world.setBlockToAir(pos);
+            if(lycanitesTweaks$isChunkBorder(pos))
+                world.setBlockState(pos, Blocks.AIR.getDefaultState(), 2);
+            else
+                world.setBlockToAir(pos);
         }
+    }
+
+    private static boolean lycanitesTweaks$isChunkBorder(BlockPos pos) {
+        int x = pos.getX() & 15;
+        int z = pos.getZ() & 15;
+        return x == 0 || x == 15 || z == 0 || z == 15;
+    }
+
+    // 1.12 meta data 0 to 15 can't support the other properties. Generating multiple Boss Arenas can build up a queued chain of updates upon reload, checkerboard the possible static state
+    @Unique
+    private static boolean lycanitesTweaks$isAllowedStaticLattice(BlockPos pos) {
+        return ((pos.getX() + pos.getY() + pos.getZ()) & 1) == 0;
+    }
+
+    @Unique
+    private static boolean lycanitesTweaks$isAllowedStaticCheckerboard(BlockPos pos) {
+        return ((pos.getX() + pos.getZ()) & 1) == 0;
     }
 }

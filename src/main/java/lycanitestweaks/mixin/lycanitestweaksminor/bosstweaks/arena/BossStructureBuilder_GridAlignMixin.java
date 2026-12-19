@@ -38,13 +38,13 @@ public abstract class BossStructureBuilder_GridAlignMixin extends StructureBuild
                 if(this.lycanitesTweaks$recenter == null) {
                     int radius = 1;
                     switch (this.name) {
-                        case "amalgalich":
-                        case "rahovart": radius = 60 * 2; break;
-                        case "asmodeus": radius = 80 * 2; break;
+                        case "amalgalich": radius = 30 * 2; break; // Corner is 36, pillar radius 6
+                        case "rahovart": radius = 30 * 2; break; // Corner is 36, pillar radius 5
+                        case "asmodeus": radius = 36 * 2; break; // Perimeter is 40, pillar radius 2
                     }
 
                     this.lycanitesTweaks$recenter = new BlockPos(
-                            Math.round((float) pos.getX() / radius) * radius,
+                            Math.round((float) (pos.getX() - 20) / radius) * radius,
                             pos.getY(),
                             Math.round((float) pos.getZ() / radius) * radius)
                     ;
